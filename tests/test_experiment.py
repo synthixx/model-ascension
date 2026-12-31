@@ -39,6 +39,8 @@ def test_prepare_experiment_creates_identical_paired_packs(tmp_path):
     assert manifest["notes"].startswith("Preparation only")
     assert len(manifest["paired_task_order"]["1"]) == 3
     assert set(manifest["paired_task_order"]["1"]) == {"a", "b", "c"}
+    assert manifest["execution_order_by_trial"]["1"] in ([ "baseline", "ascension" ], [ "ascension", "baseline" ])
+    assert manifest["execution_order_by_trial"]["2"] == list(reversed(manifest["execution_order_by_trial"]["1"]))
 
 
 def test_prepare_experiment_is_reproducible(tmp_path):
@@ -72,3 +74,16 @@ def test_load_suite_rejects_duplicate_task_ids(tmp_path):
     ]}), encoding="utf-8")
     with pytest.raises(ValueError, match="unique"):
         load_suite(suite)
+
+
+def test_execution_order_is_reproducible_and_counterbalanced(tmp_path):
+    suite = _suite(tmp_path / "suite.json")
+    first = prepare_experiment(suite, tmp_path / "one", trials=5, seed=123)
+    second = prepare_experiment(suite, tmp_path / "two", trials=5, seed=123)
+    one = json.loads((tmp_path / "one" / "manifest.json").read_text(encoding="utf-8"))
+    two = json.loads((tmp_path / "two" / "manifest.json").read_text(encoding="utf-8"))
+    assert one["execution_order_by_trial"] == two["execution_order_by_trial"]
+    orders = list(one["execution_order_by_trial"].values())
+    baseline_first = sum(order[0] == "baseline" for order in orders)
+    ascension_first = sum(order[0] == "ascension" for order in orders)
+    assert abs(baseline_first - ascension_first) <= 1
