@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 
@@ -31,9 +32,14 @@ def load_results(path: str | Path) -> list[dict]:
             for key in ("latency_seconds", "tokens", "cost"):
                 value = row.get(key)
                 if value is not None and (
-                    isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0
+                    isinstance(value, bool)
+                    or not isinstance(value, (int, float))
+                    or not math.isfinite(value)
+                    or value < 0
                 ):
-                    raise ValueError(f"Line {line_number}: '{key}' must be a non-negative number.")
+                    raise ValueError(
+                        f"Line {line_number}: '{key}' must be a finite, non-negative number or null."
+                    )
             rows.append(row)
     return rows
 
@@ -53,7 +59,7 @@ def summarize(rows: list[dict]) -> dict:
         ("tokens", "mean_tokens"),
         ("cost", "mean_cost"),
     ):
-        values = [row[key] for row in rows if key in row]
+        values = [row[key] for row in rows if row.get(key) is not None]
         if values:
             summary[output_key] = round(sum(values) / len(values), 4)
     return summary
