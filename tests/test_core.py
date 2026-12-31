@@ -73,3 +73,42 @@ def test_runtime_capability_manifest_rejects_invalid_limits():
 
     with pytest.raises(ValueError):
         RuntimeCapabilities.from_dict({"context_window_tokens": -1})
+
+
+def test_benchmark_compare_requires_matching_task_ids():
+    from model_ascension.evaluate import compare
+
+    baseline = [{"task_id": "a", "success": True}, {"task_id": "b", "success": False}]
+    ascension = [{"task_id": "a", "success": True}, {"task_id": "c", "success": True}]
+    with pytest.raises(ValueError, match="Task IDs do not match"):
+        compare(baseline, ascension)
+
+
+def test_benchmark_compare_reports_paired_regressions():
+    from model_ascension.evaluate import compare
+
+    baseline = [{"task_id": "a", "success": True}, {"task_id": "b", "success": False}]
+    ascension = [{"task_id": "b", "success": True}, {"task_id": "a", "success": False}]
+    result = compare(baseline, ascension)
+    assert result["success_rate_delta"] == 0.0
+    assert sum(item["regressed"] for item in result["paired_task_outcomes"]) == 1
+    assert sum(item["improved"] for item in result["paired_task_outcomes"]) == 1
+
+
+def test_benchmark_loader_rejects_negative_usage(tmp_path):
+    from model_ascension.evaluate import load_results
+
+    path = tmp_path / "bad.jsonl"
+    path.write_text(json.dumps({"task_id": "x", "success": True, "tokens": -1}) + "\\n")
+    with pytest.raises(ValueError, match="non-negative"):
+        load_results(path)
+
+
+def test_benchmark_loader_rejects_duplicate_ids(tmp_path):
+    from model_ascension.evaluate import load_results
+
+    path = tmp_path / "duplicate.jsonl"
+    row = json.dumps({"task_id": "x", "success": True})
+    path.write_text(row + "\\n" + row + "\\n")
+    with pytest.raises(ValueError, match="Duplicate task_id"):
+        load_results(path)
