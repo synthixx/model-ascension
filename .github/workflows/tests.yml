@@ -35,6 +35,10 @@ jobs:
           assert baseline == ascension
           assert len(baseline) == manifest["task_count_per_trial"] * manifest["trials"]
           assert manifest["notes"].startswith("Preparation only")
-          print(f"Prepared {len(baseline)} matched task runs per condition.")
+          orders = list(manifest["execution_order_by_trial"].values())
+          assert len(orders) == manifest["trials"]
+          assert all(sorted(order) == ["ascension", "baseline"] for order in orders)
+          assert all(orders[i] != orders[i - 1] for i in range(1, len(orders)))
+          print(f"Prepared {len(baseline)} matched task runs per condition with counterbalanced order.")
           PY
       - run: ascension plan "Investigate and verify a multi-step issue"
