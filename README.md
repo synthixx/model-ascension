@@ -143,6 +143,10 @@ The strategy adapts to the task and the actual runtime. A simple task should sta
 - `docs/` — architecture, installation, model adaptation, and CI notes.
 - `tests/` — automated tests for the local toolkit.
 
+## Version 0.3.1
+
+The paired experiment preparer now writes a reproducible, counterbalanced condition execution schedule for each trial. See [the internal evaluation review](benchmarks/internal-evaluation-review-2027-01-01.md) for the limits of same-session self-evaluation; no model-performance uplift is claimed.
+
 ## Benchmarking: prove the improvement
 
 Compare the same model and runtime with and without Model Ascension. Keep the task set, initial context, tools, context limits, sampling settings, and compute/time budget consistent. Counterbalance condition order across trials and blind-score where feasible. If the same model generates and grades outputs, disclose that evaluator dependence. For cross-model comparisons, document each model's exact identifier and its available budget. Report per-task results, failures, latency, token usage, and cost where available.
