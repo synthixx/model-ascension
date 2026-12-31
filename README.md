@@ -100,7 +100,7 @@ ascension evaluate benchmarks/sample.jsonl
 ascension prepare-experiment --suite benchmarks/task-suite-v1.json --output ./experiment --trials 3 --seed 2027
 
 # After executing both packs and recording results
-ascension compare ./experiment/baseline-results.jsonl ./experiment/ascension-results.jsonl
+ascension compare ./experiment/baseline.jsonl ./experiment/ascension.jsonl
 ```
 
 ### 3. Connect your model
