@@ -1,4 +1,4 @@
-"""Aggregate simple JSONL benchmark outcomes without inventing metrics."""
+"""Strict JSONL benchmark validation and baseline comparison."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from pathlib import Path
 
 def load_results(path: str | Path) -> list[dict]:
     rows = []
+    seen_ids = set()
     with Path(path).open(encoding="utf-8") as handle:
         for line_number, line in enumerate(handle, start=1):
             if not line.strip():
@@ -16,10 +17,23 @@ def load_results(path: str | Path) -> list[dict]:
                 row = json.loads(line)
             except json.JSONDecodeError as exc:
                 raise ValueError(f"Invalid JSON on line {line_number}: {exc}") from exc
-            if "success" not in row:
-                raise ValueError(f"Line {line_number} is missing required 'success' field.")
-            if not isinstance(row["success"], bool):
+            if not isinstance(row, dict):
+                raise ValueError(f"Line {line_number} must contain a JSON object.")
+            if "success" not in row or not isinstance(row["success"], bool):
                 raise ValueError(f"Line {line_number}: 'success' must be true or false.")
+            task_id = row.get("task_id")
+            if task_id is not None:
+                if not isinstance(task_id, str) or not task_id.strip():
+                    raise ValueError(f"Line {line_number}: 'task_id' must be a non-empty string.")
+                if task_id in seen_ids:
+                    raise ValueError(f"Duplicate task_id on line {line_number}: {task_id}")
+                seen_ids.add(task_id)
+            for key in ("latency_seconds", "tokens", "cost"):
+                value = row.get(key)
+                if value is not None and (
+                    isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0
+                ):
+                    raise ValueError(f"Line {line_number}: '{key}' must be a non-negative number.")
             rows.append(row)
     return rows
 
@@ -31,22 +45,57 @@ def summarize(rows: list[dict]) -> dict:
     summary = {
         "tasks": len(rows),
         "successes": successes,
+        "failures": len(rows) - successes,
         "success_rate": round(successes / len(rows), 4),
     }
-    numeric = [row["latency_seconds"] for row in rows if isinstance(row.get("latency_seconds"), (int, float))]
-    if numeric:
-        summary["mean_latency_seconds"] = round(sum(numeric) / len(numeric), 4)
-    tokens = [row["tokens"] for row in rows if isinstance(row.get("tokens"), (int, float))]
-    if tokens:
-        summary["mean_tokens"] = round(sum(tokens) / len(tokens), 2)
+    for key, output_key in (
+        ("latency_seconds", "mean_latency_seconds"),
+        ("tokens", "mean_tokens"),
+        ("cost", "mean_cost"),
+    ):
+        values = [row[key] for row in rows if key in row]
+        if values:
+            summary[output_key] = round(sum(values) / len(values), 4)
     return summary
 
 
 def compare(baseline: list[dict], ascension: list[dict]) -> dict:
-    """Compare success rates; caller is responsible for matched task IDs/budgets."""
+    """Compare matched task IDs when present; reject misleading unpaired comparisons."""
     left, right = summarize(baseline), summarize(ascension)
     if not left["tasks"] or not right["tasks"]:
         delta = None
+        paired = None
     else:
+        baseline_ids = [row.get("task_id") for row in baseline]
+        ascension_ids = [row.get("task_id") for row in ascension]
+        has_any_ids = any(item is not None for item in baseline_ids + ascension_ids)
+        if has_any_ids:
+            if any(item is None for item in baseline_ids + ascension_ids):
+                raise ValueError("Both datasets must provide task_id on every row when IDs are used.")
+            if set(baseline_ids) != set(ascension_ids):
+                missing = sorted(set(baseline_ids) - set(ascension_ids))
+                extra = sorted(set(ascension_ids) - set(baseline_ids))
+                raise ValueError(f"Task IDs do not match. Missing from Ascension: {missing}; extra: {extra}")
+            right_by_id = {row["task_id"]: row for row in ascension}
+            paired = [
+                {
+                    "task_id": row["task_id"],
+                    "baseline_success": row["success"],
+                    "ascension_success": right_by_id[row["task_id"]]["success"],
+                    "improved": not row["success"] and right_by_id[row["task_id"]]["success"],
+                    "regressed": row["success"] and not right_by_id[row["task_id"]]["success"],
+                }
+                for row in baseline
+            ]
+        else:
+            if len(baseline) != len(ascension):
+                raise ValueError("Unlabeled datasets must have equal row counts and identical task order.")
+            paired = None
         delta = round(right["success_rate"] - left["success_rate"], 4)
-    return {"baseline": left, "ascension": right, "success_rate_delta": delta}
+    return {
+        "baseline": left,
+        "ascension": right,
+        "success_rate_delta": delta,
+        "paired_task_outcomes": paired,
+        "warning": "This is a descriptive comparison, not a statistical significance test.",
+    }
