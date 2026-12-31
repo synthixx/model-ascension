@@ -36,7 +36,8 @@ Because the same assistant cannot independently remove its own host instructions
 ## Verification status
 
 - Source edits were committed to the repository.
-- GitHub Actions run #55 for the counterbalanced experiment code commit: all three Python matrix jobs (3.10, 3.11, 3.12) passed, including package installation, full `pytest -q`, paired-experiment CLI smoke test, and planner CLI smoke test. [Run #55](https://github.com/synthixx/model-ascension/actions/runs/53045018008).
+- GitHub Actions run #55 passed all three Python matrix jobs (3.10, 3.11, 3.12) for the initial counterbalancing implementation. [Run #55](https://github.com/synthixx/model-ascension/actions/runs/53045018008).
+- A later 0.3.1 validation run (#63) caught a missing `execution_order_by_trial` field in the manifest; that was a real regression and was fixed in commit `3553a88f87577c0f9b8f54925a3a33dd1b2d9752`. The exact updated experiment module and test file then passed **9/9 focused local tests**. The corrected head did not receive a confirmed full GitHub Actions matrix run in this session, so full-matrix verification remains pending.
 - No performance uplift is claimed.
 - No baseline/Ascension score is published because a valid independent paired run was not available.
 
