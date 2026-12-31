@@ -1,0 +1,67 @@
+"""Command-line interface for Model Ascension's optional local toolkit."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from .evaluate import compare, load_results, summarize
+from .memory import add_memory, search_memory
+from .planner import build_plan, profile_task
+from .retrieval import rank_context
+
+
+def _json(data) -> None:
+    print(json.dumps(data, indent=2, ensure_ascii=False))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="ascension", description="Local-first tools for the Model Ascension agent skill.")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    plan = sub.add_parser("plan", help="Profile a task and print an adaptive plan.")
+    plan.add_argument("task")
+
+    mem_add = sub.add_parser("memory-add", help="Append a project memory record.")
+    mem_add.add_argument("text")
+    mem_add.add_argument("--tag", action="append", default=[])
+    mem_add.add_argument("--path", type=Path)
+
+    mem_search = sub.add_parser("memory-search", help="Search project-local memory.")
+    mem_search.add_argument("query")
+    mem_search.add_argument("--limit", type=int, default=5)
+    mem_search.add_argument("--path", type=Path)
+
+    rank = sub.add_parser("rank-context", help="Rank a JSON array of {id,text} documents for a query.")
+    rank.add_argument("query")
+    rank.add_argument("documents", type=Path)
+    rank.add_argument("--limit", type=int, default=5)
+
+    evaluate = sub.add_parser("evaluate", help="Summarize benchmark outcomes from JSONL.")
+    evaluate.add_argument("results", type=Path)
+
+    compare_cmd = sub.add_parser("compare", help="Compare baseline and Ascension JSONL outcomes.")
+    compare_cmd.add_argument("baseline", type=Path)
+    compare_cmd.add_argument("ascension", type=Path)
+
+    args = parser.parse_args()
+    if args.command == "plan":
+        _json(build_plan(profile_task(args.task)))
+    elif args.command == "memory-add":
+        _json(add_memory(args.text, args.path, args.tag))
+    elif args.command == "memory-search":
+        _json(search_memory(args.query, args.path, args.limit))
+    elif args.command == "rank-context":
+        docs = json.loads(args.documents.read_text(encoding="utf-8"))
+        if not isinstance(docs, list):
+            parser.error("documents file must contain a JSON array")
+        _json(rank_context(args.query, docs, args.limit))
+    elif args.command == "evaluate":
+        _json(summarize(load_results(args.results)))
+    elif args.command == "compare":
+        _json(compare(load_results(args.baseline), load_results(args.ascension)))
+
+
+if __name__ == "__main__":
+    main()
