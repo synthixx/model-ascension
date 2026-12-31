@@ -164,16 +164,18 @@ Store only durable, project-relevant facts that are safe to retain. Do not store
 
 ## Phase 11 — Evaluate improvements empirically
 
-When the user wants to know whether an agent workflow improves outcomes, prepare a paired experiment rather than relying on anecdotes:
-- hold model, runtime, hardware, tools, task wording, limits, and budgets constant;
-- compare baseline instructions with the exact Model Ascension version under test;
-- use repeated trials for stochastic tasks and preserve task-level IDs;
-- blind-score against explicit acceptance criteria where possible;
-- report success, regressions, latency, tokens, cost, failures, and exclusions;
-- distinguish descriptive differences from statistical evidence;
-- never claim a capability gain from a prepared task pack or a passing unit test.
+When the user wants to know whether an agent workflow improves outcomes, use a paired experiment rather than anecdotes:
+- Freeze the exact task suite, prompts, initial context, model identifier, runtime, hardware, tools, permissions, sampling settings, and per-task budgets before either condition runs.
+- Baseline receives the host setup without the skill. Treatment receives the exact, hashed Model Ascension version under test. Do not give treatment extra user memory, retrieved files, examples, tools, or hidden task hints unless those are explicitly part of the treatment being evaluated; record any unavoidable differences.
+- Counterbalance condition order across trials to reduce order, fatigue, and cache effects. Keep task order paired within each trial and record the schedule.
+- Use repeated trials for stochastic tasks and stable task/trial IDs. Preserve raw outputs and execution metadata separately from scores.
+- Blind-score outputs against explicit acceptance criteria where feasible. Prefer deterministic checks for arithmetic, schemas, code, and other objectively testable properties. If the same model both generates and grades, label the result as self-evaluation and disclose evaluator dependence.
+- Report per-task outcomes, regressions, acceptance-test pass rate, latency, tokens, cost, tool failures, retries, exclusions, and missing measurements.
+- Distinguish descriptive differences from statistical evidence. Account for repeated tasks and multiple comparisons; do not treat correlated trials as independent observations.
+- A model cannot create a valid baseline merely by claiming to ignore its own system instructions. If the host cannot run a genuinely separate baseline condition, report a simulation or qualitative review—not a controlled A/B result.
+- Never claim capability gain from a prepared task pack, a passing unit test, longer answers, or an unblinded self-review.
 
-Use `ascension prepare-experiment` to export paired task packs when the optional toolkit is installed. The command prepares tasks only; a host runtime or human operator must execute both conditions and record outcomes.
+Use `ascension prepare-experiment` to export paired task packs when the optional toolkit is installed. The command prepares tasks only; a host runtime or human operator must execute both conditions and record outcomes. It now also emits a seeded, counterbalanced condition order by trial.
 
 ## Optional toolkit
 
