@@ -1,0 +1,51 @@
+import json
+
+import pytest
+
+from model_ascension.evaluate import compare, summarize
+from model_ascension.memory import add_memory, search_memory
+from model_ascension.planner import build_plan, profile_task
+from model_ascension.retrieval import rank_context
+
+
+def test_simple_task_uses_direct_effort():
+    profile = profile_task("What is 2 + 2?")
+    assert profile.effort_level == "L0"
+    assert len(build_plan(profile)["steps"]) == 2
+
+
+def test_complex_task_escalates():
+    profile = profile_task("Investigate and debug the production API, then verify the fix with regression tests.")
+    assert profile.effort_level in {"L2", "L3"}
+    assert "verify important claims or changes independently" in profile.recommended_checks
+
+
+def test_high_risk_task_requires_approval():
+    profile = profile_task("Delete the production database")
+    assert profile.effort_level == "L3"
+    assert any("approval" in check for check in profile.recommended_checks)
+
+
+def test_empty_task_rejected():
+    with pytest.raises(ValueError):
+        profile_task("  ")
+
+
+def test_memory_roundtrip(tmp_path):
+    path = tmp_path / "memory.jsonl"
+    add_memory("Use PostgreSQL for the project database.", path, ["architecture"])
+    results = search_memory("PostgreSQL database", path)
+    assert results and "PostgreSQL" in results[0]["text"]
+
+
+def test_retrieval_ranks_relevant_document():
+    docs = [{"id": "a", "text": "PostgreSQL migration compatibility"}, {"id": "b", "text": "CSS animation easing"}]
+    ranked = rank_context("database migration", docs)
+    assert ranked[0]["id"] == "a"
+
+
+def test_benchmark_summary_and_comparison():
+    baseline = [{"success": True}, {"success": False}]
+    ascension = [{"success": True}, {"success": True}]
+    assert summarize(baseline)["success_rate"] == 0.5
+    assert compare(baseline, ascension)["success_rate_delta"] == 0.5
