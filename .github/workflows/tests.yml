@@ -17,6 +17,6 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install pytest
-      - run: python -m pip install --no-build-isolation -e .
+      - run: python -m pip install -e .
       - run: pytest -q
       - run: ascension plan "Investigate and verify a multi-step issue"
