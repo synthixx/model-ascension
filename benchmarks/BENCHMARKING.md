@@ -33,6 +33,10 @@ At minimum publish:
 
 Do not compare one model's best run to another model's average. Do not change the task set after seeing the results without documenting it.
 
+## Starter task suite
+
+The repository includes [task-suite-v1.json](task-suite-v1.json), a 12-task starter set spanning reasoning, quantitative work, extraction, planning, research methodology, coding, debugging, writing, multilingual instruction following, safety judgment, data analysis, and uncertainty calibration. It defines prompts and acceptance criteria, not expected benchmark scores. Add domain-specific suites rather than assuming this small starter set represents all real-world capability.
+
 ## Cross-size comparison
 
 To test whether a small model can match or beat a larger model on a **specific task suite**, compare both under clearly stated budgets. Report per-task and aggregate outcomes. A win on a narrow suite does not establish general intelligence equivalence.
