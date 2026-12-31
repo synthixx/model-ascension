@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from .capabilities import RuntimeCapabilities, inspect_capabilities
-from .evaluate import compare, load_results, summarize
+from .evaluate import compare, load_results, summarize\nfrom .experiment import prepare_experiment
 from .memory import add_memory, search_memory
 from .planner import build_plan, profile_task
 from .retrieval import rank_context
@@ -42,7 +42,7 @@ def main() -> None:
     rank.add_argument("documents", type=Path)
     rank.add_argument("--limit", type=int, default=5)
 
-    evaluate = sub.add_parser("evaluate", help="Summarize benchmark outcomes from JSONL.")
+    experiment = sub.add_parser("prepare-experiment", help="Create paired baseline and Ascension task packs.")\n    experiment.add_argument("--suite", type=Path, required=True)\n    experiment.add_argument("--output", type=Path, required=True)\n    experiment.add_argument("--trials", type=int, default=1)\n    experiment.add_argument("--seed", type=int, default=2027)\n    experiment.add_argument("--force", action="store_true")\n\n    evaluate = sub.add_parser("evaluate", help="Summarize benchmark outcomes from JSONL.")
     evaluate.add_argument("results", type=Path)
 
     compare_cmd = sub.add_parser("compare", help="Compare baseline and Ascension JSONL outcomes.")
