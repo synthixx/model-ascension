@@ -49,3 +49,27 @@ def test_benchmark_summary_and_comparison():
     ascension = [{"success": True}, {"success": True}]
     assert summarize(baseline)["success_rate"] == 0.5
     assert compare(baseline, ascension)["success_rate_delta"] == 0.5
+
+
+def test_runtime_capability_manifest_is_model_agnostic():
+    from model_ascension.capabilities import RuntimeCapabilities, inspect_capabilities
+
+    runtime = RuntimeCapabilities.from_dict({
+        "model_id": "example-model",
+        "provider": "self-hosted",
+        "execution": "local",
+        "modalities": ["text", "image"],
+        "tool_calling": True,
+        "context_window_tokens": 32768,
+    })
+    report = inspect_capabilities(runtime)
+    assert report["capabilities"]["model_id"] == "example-model"
+    assert "video" not in report["capabilities"]["modalities"]
+    assert any("Video input is not declared" in item for item in report["operating_implications"])
+
+
+def test_runtime_capability_manifest_rejects_invalid_limits():
+    from model_ascension.capabilities import RuntimeCapabilities
+
+    with pytest.raises(ValueError):
+        RuntimeCapabilities.from_dict({"context_window_tokens": -1})
