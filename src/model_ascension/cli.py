@@ -75,6 +75,11 @@ def main() -> None:
         if not isinstance(docs, list):
             parser.error("documents file must contain a JSON array")
         _json(rank_context(args.query, docs, args.limit))
+    elif args.command == "prepare-experiment":
+        try:
+            _json(prepare_experiment(args.suite, args.output, trials=args.trials, seed=args.seed, force=args.force))
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
     elif args.command == "evaluate":
         _json(summarize(load_results(args.results)))
     elif args.command == "compare":
