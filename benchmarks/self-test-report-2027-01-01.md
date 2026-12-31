@@ -46,7 +46,7 @@ This report records a single-session operational self-check of the portable Mode
 - Deterministic calculation checks: passed.
 - Focused coding assertions: 6/6 passed.
 - Experiment preparation unit tests: 8/8 passed locally against an isolated copy of the committed module and tests (Python 3.13).
-- Full repository test suite: not independently run in this environment; the GitHub Actions connector returned no workflow run/status for the latest commit.
+- GitHub Actions workflow #53: all 3 matrix jobs passed (Python 3.10, 3.11, 3.12), including package installation, full `pytest -q`, paired-experiment CLI smoke test, and planner CLI smoke test.
 - This is an operational smoke test, **not** evidence that Model Ascension improves performance over baseline.
 - Because the same assistant performed and reviewed the work, evaluator bias is possible. Results are not blinded and are not statistically significant.
 - No comparative performance, latency, token, or cost claim is made.
