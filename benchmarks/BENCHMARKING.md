@@ -55,7 +55,7 @@ ascension evaluate benchmarks/sample.jsonl
 ascension compare benchmarks/baseline.jsonl benchmarks/ascension.jsonl
 ```
 
-The comparison command computes a simple success-rate delta. It does not perform statistical significance testing and does not validate that task IDs or budgets match; check those independently.
+The comparison command validates matching task IDs when supplied, reports task-level improvements and regressions, and computes a descriptive success-rate delta. It does not perform statistical significance testing or verify that budgets/configurations match; document and check those independently. Negative latency, token, or cost values and duplicate task IDs are rejected.
 
 ## Results policy
 
