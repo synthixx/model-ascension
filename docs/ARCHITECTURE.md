@@ -26,7 +26,8 @@ The Python package provides deterministic, inspectable helpers:
 - `openai_compatible.py`: opt-in standard-library text adapter for endpoints implementing the common OpenAI-compatible chat-completions protocol; no request occurs until explicitly invoked.
 - `retrieval.py`: lexical document ranking baseline.
 - `memory.py`: append-only JSONL project memory.
-- `evaluate.py`: strict JSONL validation, task-paired outcome comparisons, and success/latency/token/cost aggregation.\n- `experiment.py`: reproducible, adapter-neutral paired task-pack preparation with seeded ordering and a suite hash manifest.
+- `evaluate.py`: strict JSONL validation, task-paired outcome comparisons, and success/latency/token/cost aggregation.
+- `experiment.py`: reproducible, adapter-neutral paired task-pack preparation with seeded ordering and a suite hash manifest.
 - `cli.py`: command-line interface, including `prepare-experiment`.
 
 These components do not call an LLM (the opt-in chat adapter is the explicit exception), make network requests during experiment preparation, or execute arbitrary project commands. The planner is a simple heuristic, not a learned capability estimator. The retrieval module is lexical, not semantic.
