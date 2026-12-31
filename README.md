@@ -70,8 +70,8 @@ ascension plan "Investigate why the API returns intermittent 500 errors and prop
 Save and retrieve project memory:
 
 ```bash
-ascension memory add "The service uses PostgreSQL; migrations must remain backward compatible."
-ascension memory search "database migration"
+ascension memory-add "The service uses PostgreSQL; migrations must remain backward compatible."
+ascension memory-search "database migration"
 ```
 
 Evaluate a JSONL benchmark file:
