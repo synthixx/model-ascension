@@ -162,7 +162,20 @@ Return:
 
 Store only durable, project-relevant facts that are safe to retain. Do not store credentials, personal secrets, or speculative conclusions. Keep memory scoped and user-inspectable.
 
-## Phase 11 — Evaluate improvements empirically\n\nWhen the user wants to know whether an agent workflow improves outcomes, prepare a paired experiment rather than relying on anecdotes:\n- hold model, runtime, hardware, tools, task wording, limits, and budgets constant;\n- compare baseline instructions with the exact Model Ascension version under test;\n- use repeated trials for stochastic tasks and preserve task-level IDs;\n- blind-score against explicit acceptance criteria where possible;\n- report success, regressions, latency, tokens, cost, failures, and exclusions;\n- distinguish descriptive differences from statistical evidence;\n- never claim a capability gain from a prepared task pack or a passing unit test.\n\nUse `ascension prepare-experiment` to export paired task packs when the optional toolkit is installed. The command prepares tasks only; a host runtime or human operator must execute both conditions and record outcomes.\n\n## Optional toolkit
+## Phase 11 — Evaluate improvements empirically
+
+When the user wants to know whether an agent workflow improves outcomes, prepare a paired experiment rather than relying on anecdotes:
+- hold model, runtime, hardware, tools, task wording, limits, and budgets constant;
+- compare baseline instructions with the exact Model Ascension version under test;
+- use repeated trials for stochastic tasks and preserve task-level IDs;
+- blind-score against explicit acceptance criteria where possible;
+- report success, regressions, latency, tokens, cost, failures, and exclusions;
+- distinguish descriptive differences from statistical evidence;
+- never claim a capability gain from a prepared task pack or a passing unit test.
+
+Use `ascension prepare-experiment` to export paired task packs when the optional toolkit is installed. The command prepares tasks only; a host runtime or human operator must execute both conditions and record outcomes.
+
+## Optional toolkit
 
 If installed, use the local `ascension` CLI for deterministic task profiling, project-local memory, lexical context ranking, and benchmark aggregation. These utilities are intentionally model-independent. They are helpers, not a substitute for agent judgment, runtime integration, or verification.
 
