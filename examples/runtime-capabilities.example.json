@@ -1,0 +1,11 @@
+{
+  "model_id": "replace-with-exact-model-id",
+  "provider": "local-or-provider-name",
+  "execution": "local",
+  "modalities": ["text"],
+  "tool_calling": false,
+  "structured_output": false,
+  "context_window_tokens": null,
+  "max_output_tokens": null,
+  "notes": "Declare only capabilities confirmed by the host runtime."
+}
