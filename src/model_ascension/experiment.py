@@ -83,7 +83,7 @@ def prepare_experiment(
     destination.mkdir(parents=True, exist_ok=True)
     for path, rows in ((files[0], baseline_rows), (files[1], ascension_rows)):
         path.write_text(
-            "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\\n" for row in rows),
+            "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows),
             encoding="utf-8",
         )
 
@@ -112,7 +112,7 @@ def prepare_experiment(
         "execution_order": None,
         "notes": "Preparation only. No model was called and no performance result was measured.",
     }
-    files[2].write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    files[2].write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return {
         "output_dir": str(destination),
         "tasks_per_condition": len(baseline_rows),
