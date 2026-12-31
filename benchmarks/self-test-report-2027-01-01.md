@@ -44,7 +44,7 @@ This report records a single-session operational self-check of the portable Mode
 
 - Self-check rubric result: 12/12 tasks passed in this single run.
 - Deterministic calculation checks: passed.
-- Focused coding assertions: 6/6 passed.
+- Focused coding assertions: 6/6 passed.\n- Experiment preparation unit tests: 8/8 passed locally against an isolated copy of the committed module and tests (Python 3.13).\n- Full repository test suite: not independently run in this environment; the GitHub Actions connector returned no workflow run/status for the latest commit.
 - This is an operational smoke test, **not** evidence that Model Ascension improves performance over baseline.
 - Because the same assistant performed and reviewed the work, evaluator bias is possible. Results are not blinded and are not statistically significant.
 - No comparative performance, latency, token, or cost claim is made.
