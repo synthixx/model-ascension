@@ -1,40 +1,51 @@
 # Model Ascension
 
-**A model-agnostic capability-amplification skill and lightweight toolkit for small language models (2B, 4B, 8B and beyond).**
+**A universal, model-agnostic capability-amplification skill and toolkit for AI agents — across model families, sizes, providers, and runtimes.**
 
-Help smaller AI models perform more reliably on demanding real-world tasks through better task decomposition, context selection, persistent working memory, tool discipline, independent verification, and evidence-driven refinement.
+Model Ascension helps an agent get the strongest reliable performance available from whichever model it is using: compact or frontier-scale, local or hosted, open-weight or proprietary, text-only or multimodal. It does this through capability-aware task routing, adaptive reasoning, context engineering, memory, tool orchestration, verification, and evidence-driven refinement.
 
-> **The honest promise:** Model Ascension does not add parameters, retrain weights, or magically turn a small model into a trillion-parameter model. It helps an agent make better use of the model, tools, context, and inference-time compute it already has. Improvements must be measured task by task.
+> **The honest promise:** Model Ascension does not add parameters, retrain weights, or guarantee that one model becomes equivalent to another. It improves how effectively an agent uses its available model, context, tools, memory, and inference-time compute. Results must be measured on real tasks.
 
 [![Tests](https://github.com/synthixx/model-ascension/actions/workflows/tests.yml/badge.svg)](https://github.com/synthixx/model-ascension/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-portable-7C3AED.svg)](SKILL.md)
 
-## Why Model Ascension?
+## Universal model support
 
-Small and local models are becoming easier to run, but they can struggle with long tasks, ambiguous requirements, context overload, tool use, and recovery after mistakes. Simply asking the model to "think harder" is not a reliable engineering strategy.
+There is no fixed parameter-count or provider target. The same operating protocol adapts to the actual model and environment available at runtime.
 
-Model Ascension provides a repeatable workflow that externalizes the parts of an agent system that do not need to live inside model weights:
+- Small, medium, and large language models.
+- Local, self-hosted, and cloud-hosted inference.
+- Open-weight and proprietary model families.
+- Reasoning and non-reasoning models.
+- Text, vision, audio, and other modalities when the host model and tools support them.
+- Single-model, multi-model, and multi-agent workflows.
 
+A model is never assumed to have a capability just because another model has it. Model Ascension first checks the available interface and calibrates its strategy to observed performance, context limits, tool support, latency, privacy constraints, and budget.
+
+## What Model Ascension adds
+
+- **Capability-aware adaptation:** identify what the current model can reliably do, what needs tools, and where escalation is justified.
 - **Task architecture:** turn vague requests into explicit goals, constraints, subtasks, and acceptance tests.
-- **Adaptive reasoning:** choose a lightweight or deeper workflow based on task risk and complexity.
-- **Context engineering:** retrieve and prioritize relevant information instead of flooding the context window.
-- **Working memory:** preserve decisions, discoveries, constraints, and failed attempts across steps.
-- **Tool strategy:** use tools deliberately, with bounded actions and observable outputs.
-- **Independent critique:** check results against requirements rather than trusting fluent output.
-- **Failure recovery:** diagnose the failure and change the approach instead of repeating the same prompt.
-- **Evidence-based evaluation:** compare the same model with and without the workflow under controlled conditions.
+- **Adaptive reasoning:** select a proportional workflow instead of blindly maximizing chain length or agent count.
+- **Context engineering:** retrieve, rank, compress, and refresh relevant context.
+- **Persistent working memory:** preserve durable decisions and lessons while avoiding stale or unsafe memory.
+- **Tool orchestration:** select tools by capability, permission, reliability, and observable output.
+- **Independent verification:** validate against evidence, tests, and acceptance criteria.
+- **Failure recovery:** classify errors, change strategy, and retry only what failed.
+- **Cross-model routing:** optionally use a stronger, cheaper, faster, or specialized model when an explicit policy allows it.
+- **Continuous evaluation:** compare baseline and Ascension under controlled, reproducible conditions.
 
 ## What it can and cannot do
 
 | It can | It cannot guarantee |
 |---|---|
-| Improve task structure and execution discipline | Frontier-model intelligence from a small model |
-| Reduce avoidable context waste | More factual knowledge than the model has access to |
-| Add retrieval, memory, tools, tests, and review loops | Correctness without suitable tools or evidence |
-| Improve measured success on selected tasks | Universal wins across every benchmark |
-| Work with local or hosted models through a compatible agent | Directly change model weights or parameter count |
+| Improve task structure and execution discipline | New knowledge or reasoning ability that the model does not possess |
+| Make better use of context, tools, and memory | A change to model weights or parameter count |
+| Route subtasks to suitable available models or tools | Frontier-level performance on every task |
+| Add verification and recovery loops | Correctness when evidence and tests are unavailable |
+| Improve measured success on selected task suites | Universal wins across every domain or benchmark |
 
 ## Quick start
 
@@ -49,11 +60,11 @@ Copy `SKILL.md` into the skills directory supported by your agent. Common locati
 | Cursor | `.cursor/skills/model-ascension/SKILL.md` |
 | OpenCode | `.opencode/skills/model-ascension/SKILL.md` |
 
-Agent skill discovery conventions can change. Follow the current documentation for your agent if its directory differs. The skill is plain Markdown and can also be pasted into another agent's instruction system.
+Follow the current installation documentation for your agent if its discovery convention differs. The skill is plain Markdown and can also be adapted to another Markdown-capable agent environment.
 
 ### 2. Install the optional local toolkit
 
-Requires Python 3.10+. No paid API, model download, GPU, or third-party Python package is required for the core toolkit.
+Requires Python 3.10+. The core toolkit has no mandatory runtime dependencies, paid API, model download, or GPU requirement.
 
 ```bash
 git clone https://github.com/synthixx/model-ascension.git
@@ -61,7 +72,7 @@ cd model-ascension
 python -m pip install -e .
 ```
 
-Check a task and generate a structured plan:
+Generate a task profile and structured plan:
 
 ```bash
 ascension plan "Investigate why the API returns intermittent 500 errors and propose a tested fix"
@@ -74,68 +85,75 @@ ascension memory-add "The service uses PostgreSQL; migrations must remain backwa
 ascension memory-search "database migration"
 ```
 
-Evaluate a JSONL benchmark file:
+Evaluate JSONL benchmark outcomes:
 
 ```bash
 ascension evaluate benchmarks/sample.jsonl
 ```
 
-### 3. Use it with your model
+### 3. Connect your model
 
-Ask your coding or research agent to follow the installed Model Ascension skill. The skill guides the host agent; it does not itself host, call, or control a model. For local inference, connect your preferred compatible agent/runtime (for example, Ollama, llama.cpp, or another local serving layer) separately.
+Use Model Ascension with the model and agent runtime you already have. For local inference, connect a compatible host/runtime such as Ollama, llama.cpp, or another serving layer separately. For hosted models, use the provider integration already available in your agent.
 
-## How the workflow works
+The portable skill guides the host agent; it does not itself host, download, or invoke a model. The optional Python toolkit currently supplies deterministic planning, local memory, lexical retrieval, and benchmark utilities.
+
+## Adaptive workflow
 
 ```text
-USER GOAL
-   |
-TASK PROFILE + RISK CHECK
-   |
-STRATEGY SELECTION
-   |
-CONTEXT RETRIEVAL + WORKING MEMORY
-   |
-PLAN -> EXECUTE WITH TOOLS
-   |
-INDEPENDENT VERIFICATION
-   |
-FAILURE DIAGNOSIS -> TARGETED RETRY
-   |
-ACCEPTANCE CHECKS -> RESULT + TRACE
+AVAILABLE MODEL + TOOLS + POLICIES
+              |
+       CAPABILITY PROFILE
+              |
+      TASK + RISK ANALYSIS
+              |
+    STRATEGY / MODEL ROUTING
+              |
+   CONTEXT + MEMORY PREPARATION
+              |
+       PLAN -> EXECUTE
+              |
+    VERIFY AGAINST EVIDENCE
+              |
+   DIAGNOSE -> TARGETED RECOVERY
+              |
+      ACCEPTANCE GATE
+              |
+       RESULT + TRACE
 ```
 
-The workflow is adaptive: a simple question should not trigger an expensive multi-agent process. High-risk or multi-step work gets stronger planning, evidence gathering, and verification. See [the architecture](docs/ARCHITECTURE.md).
+The strategy adapts to the task and the actual runtime. A simple task should stay simple. A complex task may need retrieval, tools, multiple passes, or specialist models. A high-impact task needs stronger checks and approval gates. See [the architecture](docs/ARCHITECTURE.md) and [universal model adaptation](docs/UNIVERSAL_MODEL_SUPPORT.md).
 
 ## Repository map
 
 - `SKILL.md` — portable agent instructions and operating protocol.
 - `src/model_ascension/` — optional local planning, memory, retrieval, and evaluation toolkit.
 - `benchmarks/` — benchmark format, sample tasks, and evaluation guidance.
-- `docs/` — architecture, installation, evaluation, and limitations.
+- `docs/` — architecture, installation, model adaptation, and CI notes.
 - `tests/` — automated tests for the local toolkit.
 
 ## Benchmarking: prove the improvement
 
-Do not compare unrelated demos or cherry-pick easy prompts. Run the same task set against the same model, system prompt baseline, tools, context limits, and compute/time budget. Record task success, rubric score, test pass rate, tool errors, tokens, latency, and cost where available. Publish raw task definitions and traces when safe.
+Compare the same model and runtime with and without Model Ascension. Keep the task set, tools, context limits, sampling settings, and compute/time budget consistent. For cross-model comparisons, document each model's exact identifier and its available budget. Report per-task results, failures, latency, token usage, and cost where available.
 
-No performance claims are made until reproducible results are published. Read [BENCHMARKING.md](benchmarks/BENCHMARKING.md) and use the included [result template](benchmarks/results-template.json).
+No performance claims are made until reproducible results are published. The sample data is illustrative, not a benchmark result. Read [BENCHMARKING.md](benchmarks/BENCHMARKING.md) and use the [result template](benchmarks/results-template.json).
 
 ## Design principles
 
-1. **Model-agnostic:** no vendor lock-in and no mandatory API.
-2. **Local-first:** the core toolkit uses only the Python standard library.
-3. **Evidence over hype:** publish baselines, failures, and limitations.
-4. **Proportional compute:** spend extra inference-time effort only when expected value justifies it.
-5. **Human control:** require approval for destructive, external, financial, or privacy-sensitive actions.
-6. **No hidden data collection:** memory stays in the project-local directory unless the user chooses otherwise.
+1. **Universal, not size-bound:** adapt to the model actually available.
+2. **Model-agnostic:** no mandatory vendor or runtime.
+3. **Local-first:** core toolkit uses only the Python standard library.
+4. **Evidence over hype:** publish baselines, failures, and limitations.
+5. **Proportional compute:** spend extra inference-time effort only when it has expected value.
+6. **Privacy by policy:** do not silently send private context to another model or service.
+7. **Human control:** require approval for destructive, external, financial, or privacy-sensitive actions.
 
 ## Contributing
 
-Issues, benchmark tasks, adapters, and reproducible experiments are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Please do not submit fabricated benchmark numbers or claims that a particular model has been "upgraded" without controlled evidence.
+Issues, model adapters, benchmark tasks, and reproducible experiments are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Do not submit fabricated benchmark numbers or unsupported model-upgrade claims.
 
 ## Search keywords
 
-small language models, SLM, 2B model, 4B model, 8B model, local LLM, AI agent skill, agentic workflow, context engineering, adaptive reasoning, test-time compute, agent memory, model orchestration, LLM evaluation, local AI, model-agnostic AI assistant.
+model-agnostic AI agent, universal agent skill, AI capability amplification, small language models, large language models, local LLM, cloud AI models, agent orchestration, adaptive reasoning, context engineering, test-time compute, agent memory, multimodal AI, model routing, LLM evaluation, local AI.
 
 ## License
 
