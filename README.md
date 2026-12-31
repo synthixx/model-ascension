@@ -141,7 +141,7 @@ The strategy adapts to the task and the actual runtime. A simple task should sta
 
 Compare the same model and runtime with and without Model Ascension. Keep the task set, tools, context limits, sampling settings, and compute/time budget consistent. For cross-model comparisons, document each model's exact identifier and its available budget. Report per-task results, failures, latency, token usage, and cost where available.
 
-No performance claims are made until reproducible results are published. The sample data is illustrative, not a benchmark result. Read [BENCHMARKING.md](benchmarks/BENCHMARKING.md) and use the [result template](benchmarks/results-template.json).
+No performance claims are made until reproducible results are published. The sample data is illustrative, not a benchmark result. Start with the [domain-diverse task suite](benchmarks/task-suite-v1.json), read [BENCHMARKING.md](benchmarks/BENCHMARKING.md), and use the [result template](benchmarks/results-template.json).
 
 ## Design principles
 
