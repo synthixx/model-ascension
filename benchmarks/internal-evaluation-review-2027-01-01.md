@@ -36,9 +36,13 @@ Because the same assistant cannot independently remove its own host instructions
 ## Verification status
 
 - Source edits were committed to the repository.
-- Automated test status: pending the GitHub Actions run for the final code commit.
+- GitHub Actions run #55 for the counterbalanced experiment code commit: all three Python matrix jobs (3.10, 3.11, 3.12) passed, including package installation, full `pytest -q`, paired-experiment CLI smoke test, and planner CLI smoke test. [Run #55](https://github.com/synthixx/model-ascension/actions/runs/53045018008).
 - No performance uplift is claimed.
 - No baseline/Ascension score is published because a valid independent paired run was not available.
+
+## Exploratory paired-draft review
+
+A same-session shadow review of the generic 30-day SMB automation launch task was also considered. A conventional baseline outline emphasizes a fixed-scope offer, one target niche, starter pricing, outreach, weekly milestones, and delivery. Applying the skill adds explicit task acceptance criteria, assumption validation, context-parity checks, risk gates, measurable client baselines, staging/UAT, and post-delivery verification. This is a qualitative process comparison only: no separate model invocation, blind scoring, or independent baseline was available. The added structure is useful for complex planning, but can become unnecessary overhead on simple tasks; Phase 3's proportional-effort rule remains essential. No numeric score or performance uplift is assigned.
 
 ## Next valid performance test
 
