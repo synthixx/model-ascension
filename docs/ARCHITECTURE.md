@@ -23,6 +23,7 @@ The Python package provides deterministic, inspectable helpers:
 
 - `planner.py`: keyword-based task/risk heuristic and plan skeleton.
 - `capabilities.py`: validates an explicit, provider-neutral runtime capability manifest and explains conservative operating implications.
+- `openai_compatible.py`: opt-in standard-library text adapter for endpoints implementing the common OpenAI-compatible chat-completions protocol; no request occurs until explicitly invoked.
 - `retrieval.py`: lexical document ranking baseline.
 - `memory.py`: append-only JSONL project memory.
 - `evaluate.py`: JSONL success/latency/token aggregation.
