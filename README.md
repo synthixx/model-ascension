@@ -95,6 +95,12 @@ Evaluate JSONL benchmark outcomes:
 
 ```bash
 ascension evaluate benchmarks/sample.jsonl
+
+# Prepare matched baseline and Ascension task packs (3 trials)
+ascension prepare-experiment --suite benchmarks/task-suite-v1.json --output ./experiment --trials 3 --seed 2027
+
+# After executing both packs and recording results
+ascension compare ./experiment/baseline-results.jsonl ./experiment/ascension-results.jsonl
 ```
 
 ### 3. Connect your model
