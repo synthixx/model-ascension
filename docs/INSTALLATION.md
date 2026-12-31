@@ -16,7 +16,7 @@ ascension --help
 For development:
 
 ```bash
-python -m pip install -e ".[dev]"
+python -m pip install pytest
 ```
 
 The core package has no runtime dependencies. To run tests, install pytest separately:
