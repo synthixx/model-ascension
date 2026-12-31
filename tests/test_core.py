@@ -112,3 +112,48 @@ def test_benchmark_loader_rejects_duplicate_ids(tmp_path):
     path.write_text(row + "\n" + row + "\n")
     with pytest.raises(ValueError, match="Duplicate task_id"):
         load_results(path)
+
+def test_openai_compatible_adapter_uses_explicit_endpoint_and_returns_content():
+    from model_ascension.openai_compatible import OpenAICompatibleChatClient
+
+    class FakeResponse:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return json.dumps({
+                "model": "mock-model",
+                "choices": [{"message": {"content": "hello"}, "finish_reason": "stop"}],
+                "usage": {"total_tokens": 3},
+            }).encode()
+
+    seen = {}
+
+    def fake_opener(request, timeout):
+        seen["url"] = request.full_url
+        seen["timeout"] = timeout
+        seen["body"] = json.loads(request.data.decode())
+        return FakeResponse()
+
+    client = OpenAICompatibleChatClient(
+        "http://127.0.0.1:11434/v1",
+        "local-model",
+        timeout=12,
+        opener=fake_opener,
+    )
+    result = client.complete([{"role": "user", "content": "hello"}])
+    assert seen["url"] == "http://127.0.0.1:11434/v1/chat/completions"
+    assert seen["timeout"] == 12
+    assert seen["body"]["model"] == "local-model"
+    assert result["content"] == "hello"
+
+
+def test_openai_compatible_adapter_rejects_invalid_messages():
+    from model_ascension.openai_compatible import OpenAICompatibleChatClient
+
+    client = OpenAICompatibleChatClient("http://localhost:1234/v1", "model", opener=lambda *a, **k: None)
+    with pytest.raises(ValueError, match="messages"):
+        client.complete([])
