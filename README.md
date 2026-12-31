@@ -96,7 +96,7 @@ Evaluate JSONL benchmark outcomes:
 ```bash
 ascension evaluate benchmarks/sample.jsonl
 
-# Prepare matched baseline and Ascension task packs (3 trials)
+# Prepare matched task packs with counterbalanced condition order (3 trials)
 ascension prepare-experiment --suite benchmarks/task-suite-v1.json --output ./experiment --trials 3 --seed 2027
 
 # After executing both packs and recording results
@@ -107,7 +107,7 @@ ascension compare ./experiment/baseline.jsonl ./experiment/ascension.jsonl
 
 Use Model Ascension with the model and agent runtime you already have. For local inference, connect a compatible host/runtime such as Ollama, llama.cpp, or another serving layer separately. For hosted models, use the provider integration already available in your agent.
 
-The portable skill guides the host agent; it does not itself host, download, or invoke a model. The optional Python toolkit currently supplies deterministic planning, explicit runtime-capability manifest inspection, local memory, lexical retrieval, benchmark utilities including paired experiment preparation, and an opt-in OpenAI-compatible text chat adapter. See [adapter setup and security notes](docs/OPENAI_COMPATIBLE_ADAPTER.md).
+The portable skill guides the host agent; it does not itself host, download, or invoke a model. The optional Python toolkit currently supplies deterministic planning, explicit runtime-capability manifest inspection, local memory, lexical retrieval, benchmark utilities including paired experiment preparation with counterbalanced run order, and an opt-in OpenAI-compatible text chat adapter. See [adapter setup and security notes](docs/OPENAI_COMPATIBLE_ADAPTER.md).
 
 ## Adaptive workflow
 
@@ -145,7 +145,7 @@ The strategy adapts to the task and the actual runtime. A simple task should sta
 
 ## Benchmarking: prove the improvement
 
-Compare the same model and runtime with and without Model Ascension. Keep the task set, tools, context limits, sampling settings, and compute/time budget consistent. For cross-model comparisons, document each model's exact identifier and its available budget. Report per-task results, failures, latency, token usage, and cost where available.
+Compare the same model and runtime with and without Model Ascension. Keep the task set, initial context, tools, context limits, sampling settings, and compute/time budget consistent. Counterbalance condition order across trials and blind-score where feasible. If the same model generates and grades outputs, disclose that evaluator dependence. For cross-model comparisons, document each model's exact identifier and its available budget. Report per-task results, failures, latency, token usage, and cost where available.
 
 No performance claims are made until reproducible results are published. The sample data is illustrative, not a benchmark result. Start with the [domain-diverse task suite](benchmarks/task-suite-v1.json), read [BENCHMARKING.md](benchmarks/BENCHMARKING.md), and use the [result template](benchmarks/results-template.json).
 
