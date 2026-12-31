@@ -100,6 +100,7 @@ def prepare_experiment(
         "trials": trials,
         "seed": seed,
         "paired_task_order": order_by_trial,
+        "execution_order_by_trial": execution_order_by_trial,
         "conditions": {
             "baseline": "Run with the host's normal instructions, without Model Ascension.",
             "ascension": "Run with the exact Model Ascension SKILL.md version under test.",
