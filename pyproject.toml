@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "model-ascension"
-version = "0.1.0"
-description = "A model-agnostic capability-amplification skill and lightweight toolkit for small language models and AI agents."
+version = "0.2.0"
+description = "A universal, model-agnostic capability-amplification skill and toolkit for AI agents."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [{ name = "Synthixx" }]
-keywords = ["small-language-models", "slm", "local-llm", "ai-agent", "agent-skill", "context-engineering", "adaptive-reasoning", "llm-evaluation"]
+keywords = ["model-agnostic", "ai-agent", "agent-skill", "context-engineering", "adaptive-reasoning", "model-orchestration", "llm-evaluation", "multimodal-ai"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",
