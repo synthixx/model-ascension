@@ -1,20 +1,21 @@
 # Architecture
 
-Model Ascension separates the **agent operating protocol** from optional local utilities.
+Model Ascension separates the **portable agent operating protocol** from optional local utilities and future runtime adapters. It is universal by design: it has no fixed model-size, provider, or runtime target.
 
-## Layer 1: portable skill
+## Layer 1: capability-aware portable skill
 
 `SKILL.md` instructs a compatible host agent to:
-1. profile task complexity and risk;
-2. choose proportional effort;
-3. retrieve relevant context;
-4. plan verifiable subtasks;
-5. execute with controlled tool use;
-6. independently verify;
-7. diagnose and refine failures;
-8. deliver evidence and retain safe project memory.
+1. inspect the model/runtime capabilities actually exposed;
+2. profile task complexity, modality, constraints, and risk;
+3. select proportional effort and optional model/tool routing;
+4. retrieve and prepare relevant context and memory;
+5. plan independently verifiable outcomes;
+6. execute with controlled tool use;
+7. verify against evidence and acceptance criteria;
+8. diagnose failures and refine the strategy;
+9. deliver results with limitations and provenance.
 
-The host agent remains responsible for model inference and tool invocation.
+The host agent remains responsible for model inference and tool invocation. The skill does not alter model weights or create unavailable capabilities.
 
 ## Layer 2: local toolkit
 
@@ -26,15 +27,23 @@ The Python package provides deterministic, inspectable helpers:
 - `evaluate.py`: JSONL success/latency/token aggregation.
 - `cli.py`: command-line interface.
 
-These components do not call an LLM, make network requests, or execute arbitrary project commands.
+These components do not call an LLM, make network requests, or execute arbitrary project commands. The planner is a simple heuristic, not a learned capability estimator. The retrieval module is lexical, not semantic.
+
+## Layer 3: optional runtime adapters (extension boundary)
+
+Future adapters may connect model-serving runtimes, tool registries, vector stores, agent frameworks, or evaluation harnesses. Each adapter must:
+- be optional and isolated from the portable skill;
+- expose model identity and supported capabilities when available;
+- declare context, output, tool, privacy, and cost constraints where known;
+- avoid silently routing private data or incurring paid usage;
+- provide observable outputs and clear error handling;
+- include tests and a documented fallback path.
+
+No provider-specific adapter is currently required by the core package.
 
 ## Why not force multi-agent orchestration?
 
 Multiple agents can add cost, latency, and correlated errors. Model Ascension recommends role separation only when it creates independent value and can be checked. A single model can use separate planner/executor/reviewer passes, but those passes are not statistically independent simply because their prompts differ.
-
-## Future adapter boundary
-
-Model-specific integrations should be optional modules with explicit interfaces. A future adapter may connect a local runtime, embeddings store, or agent framework, but the portable skill must remain useful without those dependencies.
 
 ## Data and privacy
 
