@@ -20,4 +20,21 @@ jobs:
       - run: python -m pip install pytest
       - run: python -m pip install -e .
       - run: pytest -q
+      - name: Smoke-test paired experiment CLI
+        run: |
+          tmp_dir="$(mktemp -d)"
+          ascension prepare-experiment --suite benchmarks/task-suite-v1.json --output "$tmp_dir/experiment" --trials 2 --seed 2027
+          python - "$tmp_dir/experiment" <<'PY'
+          import json
+          import pathlib
+          import sys
+          root = pathlib.Path(sys.argv[1])
+          baseline = [json.loads(line) for line in (root / "baseline.jsonl").read_text().splitlines()]
+          ascension = [json.loads(line) for line in (root / "ascension.jsonl").read_text().splitlines()]
+          manifest = json.loads((root / "manifest.json").read_text())
+          assert baseline == ascension
+          assert len(baseline) == manifest["task_count_per_trial"] * manifest["trials"]
+          assert manifest["notes"].startswith("Preparation only")
+          print(f"Prepared {len(baseline)} matched task runs per condition.")
+          PY
       - run: ascension plan "Investigate and verify a multi-step issue"
