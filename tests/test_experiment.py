@@ -37,7 +37,8 @@ def test_prepare_experiment_creates_identical_paired_packs(tmp_path):
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     assert manifest["trials"] == 2
     assert manifest["notes"].startswith("Preparation only")
-    assert len(manifest["paired_task_order"]["1"]) == 3\n    assert set(manifest["paired_task_order"]["1"]) == {"a", "b", "c"}
+    assert len(manifest["paired_task_order"]["1"]) == 3
+    assert set(manifest["paired_task_order"]["1"]) == {"a", "b", "c"}
 
 
 def test_prepare_experiment_is_reproducible(tmp_path):
