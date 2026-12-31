@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If Model Ascension helps your work, please cite the repository."
+title: "Model Ascension"
+authors:
+  - name: "Synthixx Technologies"
+version: 0.1.0
+date-released: 2027-01-01
+url: "https://github.com/synthixx/model-ascension"
+license: MIT
