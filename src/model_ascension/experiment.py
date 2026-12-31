@@ -62,11 +62,15 @@ def prepare_experiment(
     baseline_rows: list[dict[str, Any]] = []
     ascension_rows: list[dict[str, Any]] = []
     order_by_trial: dict[str, list[str]] = {}
+    execution_order_by_trial: dict[str, list[str]] = {}
+    first_condition = random.Random(seed).choice(["baseline", "ascension"])
 
     for trial in range(1, trials + 1):
         tasks = list(suite["tasks"])
         random.Random(seed + trial - 1).shuffle(tasks)
         order_by_trial[str(trial)] = [task["task_id"] for task in tasks]
+        first = first_condition if trial % 2 == 1 else ("ascension" if first_condition == "baseline" else "baseline")
+        execution_order_by_trial[str(trial)] = [first, "ascension" if first == "baseline" else "baseline"]
         for task in tasks:
             row = {
                 "task_id": f'{task["task_id"]}::trial-{trial}',
@@ -109,7 +113,7 @@ def prepare_experiment(
             "Record latency, token usage, cost, tool failures, and exclusions for each task.",
         ],
         "model_and_runtime": None,
-        "execution_order": None,
+        "execution_order": "Counterbalanced by trial: the first condition alternates, with a seeded starting condition.",
         "notes": "Preparation only. No model was called and no performance result was measured.",
     }
     files[2].write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
