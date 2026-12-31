@@ -99,7 +99,7 @@ def test_benchmark_loader_rejects_negative_usage(tmp_path):
     from model_ascension.evaluate import load_results
 
     path = tmp_path / "bad.jsonl"
-    path.write_text(json.dumps({"task_id": "x", "success": True, "tokens": -1}) + "\\n")
+    path.write_text(json.dumps({"task_id": "x", "success": True, "tokens": -1}) + "\n")
     with pytest.raises(ValueError, match="non-negative"):
         load_results(path)
 
@@ -109,6 +109,6 @@ def test_benchmark_loader_rejects_duplicate_ids(tmp_path):
 
     path = tmp_path / "duplicate.jsonl"
     row = json.dumps({"task_id": "x", "success": True})
-    path.write_text(row + "\\n" + row + "\\n")
+    path.write_text(row + "\n" + row + "\n")
     with pytest.raises(ValueError, match="Duplicate task_id"):
         load_results(path)
