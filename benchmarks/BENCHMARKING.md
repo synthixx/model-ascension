@@ -17,7 +17,7 @@ Keep constant wherever possible:
 - sampling parameters;
 - maximum wall-clock time and tool-call budget.
 
-Randomize run order when possible. Use multiple trials for stochastic models. Blind-score outputs when human rubric grading is required.
+Counterbalance condition order across trials (baseline-first and Ascension-first) and record the schedule. Keep task order paired within each trial. Use multiple trials for stochastic models. Blind-score outputs when human rubric grading is required. If the same model generates and grades the outputs, label the result as self-evaluation and do not present it as independent evidence.
 
 ## Report
 
