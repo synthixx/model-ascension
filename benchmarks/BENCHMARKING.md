@@ -61,6 +61,18 @@ ascension compare benchmarks/baseline.jsonl benchmarks/ascension.jsonl
 
 The comparison command validates matching task IDs when supplied, reports task-level improvements and regressions, and computes a descriptive success-rate delta. It does not perform statistical significance testing or verify that budgets/configurations match; document and check those independently. Negative latency, token, or cost values and duplicate task IDs are rejected.
 
-## Reproducible experiment preparation\n\nPrepare identical paired task packs with the optional CLI:\n\n```bash\nascension prepare-experiment --suite benchmarks/task-suite-v1.json --output ./experiment --trials 3 --seed 2027\n```\n\nThe output directory contains `baseline.jsonl`, `ascension.jsonl`, and `manifest.json`. Each task is repeated with a stable trial-specific ID; both conditions receive identical prompts and acceptance criteria, and each trial uses a seeded shuffled task order. The manifest records the source suite SHA-256 and fairness requirements.\n\nThis command does **not** invoke a model, enforce runtime budgets, blind-score outputs, or prove that the two conditions were executed fairly. Execute both packs with the same model/runtime and budgets, record one result row per task/trial in the documented JSONL format, then compare the result files. Keep raw outputs and configuration metadata separately; redact private data and secrets. The `--force` flag overwrites the three named output files and should be used deliberately.\n\n## Results policy
+## Reproducible experiment preparation
+
+Prepare identical paired task packs with the optional CLI:
+
+```bash
+ascension prepare-experiment --suite benchmarks/task-suite-v1.json --output ./experiment --trials 3 --seed 2027
+```
+
+The output directory contains `baseline.jsonl`, `ascension.jsonl`, and `manifest.json`. Each task is repeated with a stable trial-specific ID; both conditions receive identical prompts and acceptance criteria, and each trial uses a seeded shuffled task order. The manifest records the source suite SHA-256 and fairness requirements.
+
+This command does **not** invoke a model, enforce runtime budgets, blind-score outputs, or prove that the two conditions were executed fairly. Execute both packs with the same model/runtime and budgets, record one result row per task/trial in the documented JSONL format, then compare the result files. Keep raw outputs and configuration metadata separately; redact private data and secrets. The `--force` flag overwrites the three named output files and should be used deliberately.
+
+## Results policy
 
 Never add invented numbers, cherry-picked examples, or unsupported claims to README badges or release notes. Publish negative and mixed results too.
