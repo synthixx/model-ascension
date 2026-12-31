@@ -71,7 +71,7 @@ ascension prepare-experiment --suite benchmarks/task-suite-v1.json --output ./ex
 
 The output directory contains `baseline.jsonl`, `ascension.jsonl`, and `manifest.json`. Each task is repeated with a stable trial-specific ID; both conditions receive identical prompts and acceptance criteria, and each trial uses a seeded shuffled task order. The manifest records the source suite SHA-256 and fairness requirements.
 
-This command does **not** invoke a model, enforce runtime budgets, blind-score outputs, or prove that the two conditions were executed fairly. Execute both packs with the same model/runtime and budgets, record one result row per task/trial in the documented JSONL format, then compare the result files. Keep raw outputs and configuration metadata separately; redact private data and secrets. The `--force` flag overwrites the three named output files and should be used deliberately.
+This command does **not** invoke a model, enforce runtime budgets, blind-score outputs, or prove that the two conditions were executed fairly. It does create a seeded, counterbalanced condition-order schedule in the manifest. Execute both packs with the same model/runtime and budgets, follow that schedule, record one result row per task/trial in the documented JSONL format, then compare the result files. Keep raw outputs and configuration metadata separately; redact private data and secrets. A same-model self-review or a simulation that cannot isolate baseline instructions is exploratory only, not a controlled A/B test. The `--force` flag overwrites the three named output files and should be used deliberately.
 
 ## Results policy
 
