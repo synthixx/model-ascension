@@ -1,0 +1,29 @@
+{
+  "project": "Model Ascension",
+  "date": "YYYY-MM-DD",
+  "model": {
+    "provider": "local-or-hosted",
+    "identifier": "exact-model-name-and-version",
+    "quantization": "if-applicable",
+    "runtime": "runtime-and-version",
+    "hardware": "CPU/GPU/RAM"
+  },
+  "conditions": {
+    "baseline": "describe baseline agent instructions and tools",
+    "ascension": "describe enabled skill and toolkit",
+    "same_task_set": true,
+    "same_tool_access": true,
+    "same_compute_budget": true,
+    "trials_per_task": 1
+  },
+  "results": {
+    "task_count": 0,
+    "baseline_success_rate": null,
+    "ascension_success_rate": null,
+    "acceptance_test_pass_rate": null,
+    "mean_latency_seconds": null,
+    "mean_tokens": null
+  },
+  "limitations": [],
+  "raw_results_files": []
+}
