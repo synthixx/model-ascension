@@ -101,7 +101,7 @@ ascension evaluate benchmarks/sample.jsonl
 
 Use Model Ascension with the model and agent runtime you already have. For local inference, connect a compatible host/runtime such as Ollama, llama.cpp, or another serving layer separately. For hosted models, use the provider integration already available in your agent.
 
-The portable skill guides the host agent; it does not itself host, download, or invoke a model. The optional Python toolkit currently supplies deterministic planning, explicit runtime-capability manifest inspection, local memory, lexical retrieval, and benchmark utilities.
+The portable skill guides the host agent; it does not itself host, download, or invoke a model. The optional Python toolkit currently supplies deterministic planning, explicit runtime-capability manifest inspection, local memory, lexical retrieval, benchmark utilities, and an opt-in OpenAI-compatible text chat adapter. See [adapter setup and security notes](docs/OPENAI_COMPATIBLE_ADAPTER.md).
 
 ## Adaptive workflow
 
@@ -132,7 +132,7 @@ The strategy adapts to the task and the actual runtime. A simple task should sta
 ## Repository map
 
 - `SKILL.md` — portable agent instructions and operating protocol.
-- `src/model_ascension/` — optional local planning, capability-manifest inspection, memory, retrieval, and evaluation toolkit.
+- `src/model_ascension/` — optional local planning, capability-manifest inspection, memory, retrieval, evaluation, and compatible runtime adapter.
 - `benchmarks/` — benchmark format, sample tasks, and evaluation guidance.
 - `docs/` — architecture, installation, model adaptation, and CI notes.
 - `tests/` — automated tests for the local toolkit.
