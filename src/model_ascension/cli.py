@@ -6,6 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
+from .capabilities import RuntimeCapabilities, inspect_capabilities
 from .evaluate import compare, load_results, summarize
 from .memory import add_memory, search_memory
 from .planner import build_plan, profile_task
@@ -22,6 +23,9 @@ def main() -> None:
 
     plan = sub.add_parser("plan", help="Profile a task and print an adaptive plan.")
     plan.add_argument("task")
+
+    runtime = sub.add_parser("inspect-runtime", help="Validate and explain a provider-neutral runtime capability JSON file.")
+    runtime.add_argument("manifest", type=Path)
 
     mem_add = sub.add_parser("memory-add", help="Append a project memory record.")
     mem_add.add_argument("text")
@@ -48,6 +52,12 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "plan":
         _json(build_plan(profile_task(args.task)))
+    elif args.command == "inspect-runtime":
+        try:
+            manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+            _json(inspect_capabilities(RuntimeCapabilities.from_dict(manifest)))
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            parser.error(str(exc))
     elif args.command == "memory-add":
         _json(add_memory(args.text, args.path, args.tag))
     elif args.command == "memory-search":
