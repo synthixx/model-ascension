@@ -1,0 +1,2 @@
+{"task_id":"example-001","success":true,"latency_seconds":1.2,"tokens":120,"notes":"Illustrative format only; not a model benchmark result."}
+{"task_id":"example-002","success":false,"latency_seconds":0.8,"tokens":90,"notes":"Illustrative format only; not a model benchmark result."}
