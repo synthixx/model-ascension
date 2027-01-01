@@ -76,3 +76,8 @@ This command does **not** invoke a model, enforce runtime budgets, blind-score o
 ## Results policy
 
 Never add invented numbers, cherry-picked examples, or unsupported claims to README badges or release notes. Publish negative and mixed results too.
+
+
+### Verify prepared task packs
+
+After preparing an experiment, run `ascension verify-experiment <directory>`. This checks that baseline and Ascension JSONL files are byte-identical, that task IDs and row counts are valid, and that the manifest contains a valid baseline/Ascension execution order for every trial. It does not verify model execution, scoring, or runtime parity.
