@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with Markdown-capable agent environments. Optional Python toolkit requires Python 3.10+.
 metadata:
   author: synthixx
-  version: "0.4.2"
+  version: "0.4.3"
   category: agent-capability
 ---
 
@@ -282,3 +282,8 @@ When the user replies:
 Construct the internal instruction from the smallest sufficient set of relevant facts. Include source provenance for facts that may be disputed or stale. Exclude unrelated memory, duplicated context, secrets, and private data not needed for the task. Do not send private context to external models without authorization.
 
 The host model performs semantic interpretation. The optional local `prompt-check` command only detects lexical cues; it cannot inspect conversation history, infer user intent, or decide which question is important.
+
+
+### Deterministic clarification gate
+
+The optional toolkit also exposes `select_clarification(candidates)` in `model_ascension.clarification`. The host model proposes candidate questions with an impact rating, whether the uncertainty blocks progress, whether a safe reversible assumption exists, and whether the user already answered it. The helper filters answered and low-impact candidates and selects at most one eligible question. It does not generate questions or determine semantic impact; those judgments remain with the host agent. When no candidate qualifies, proceed with a visible assumption where material.
