@@ -11,6 +11,7 @@ from .evaluate import compare, load_results, summarize
 from .experiment import prepare_experiment, verify_experiment
 from .memory import add_memory, search_memory
 from .planner import build_plan, profile_task
+from .prompt_quality import check_prompt
 from .retrieval import rank_context
 
 
@@ -24,6 +25,9 @@ def main() -> None:
 
     plan = sub.add_parser("plan", help="Profile a task and print an adaptive plan.")
     plan.add_argument("task")
+
+    prompt_check = sub.add_parser("prompt-check", help="Run a transparent heuristic readiness lint on a prompt.")
+    prompt_check.add_argument("prompt")
 
     runtime = sub.add_parser("inspect-runtime", help="Validate and explain a provider-neutral runtime capability JSON file.")
     runtime.add_argument("manifest", type=Path)
@@ -61,7 +65,9 @@ def main() -> None:
     compare_cmd.add_argument("ascension", type=Path)
 
     args = parser.parse_args()
-    if args.command == "plan":
+    if args.command == "prompt-check":
+        _json(check_prompt(args.prompt).to_dict())
+    elif args.command == "plan":
         _json(build_plan(profile_task(args.task)))
     elif args.command == "inspect-runtime":
         try:
