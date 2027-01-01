@@ -54,3 +54,40 @@ def test_compare_rejects_different_task_sets():
             [{"task_id": "a", "success": True}],
             [{"task_id": "b", "success": True}],
         )
+
+
+
+def test_compare_reports_paired_outcome_counts_and_resource_deltas():
+    baseline = [
+        {"task_id": "a", "success": False, "latency_seconds": 10, "tokens": 100, "cost": 0.01},
+        {"task_id": "b", "success": True, "latency_seconds": 20, "tokens": 200, "cost": 0.02},
+        {"task_id": "c", "success": False, "latency_seconds": 30, "tokens": 300, "cost": 0.03},
+        {"task_id": "d", "success": True, "latency_seconds": 40, "tokens": 400, "cost": 0.04},
+    ]
+    ascension = [
+        {"task_id": "a", "success": True, "latency_seconds": 12, "tokens": 120, "cost": 0.012},
+        {"task_id": "b", "success": False, "latency_seconds": 18, "tokens": 180, "cost": 0.018},
+        {"task_id": "c", "success": False, "latency_seconds": 28, "tokens": 280, "cost": 0.028},
+        {"task_id": "d", "success": True, "latency_seconds": 42, "tokens": 420, "cost": 0.042},
+    ]
+    result = compare(baseline, ascension)
+    assert result["paired_outcome_summary"] == {
+        "matched_tasks": 4,
+        "improved": 1,
+        "regressed": 1,
+        "unchanged_success": 1,
+        "unchanged_failure": 1,
+    }
+    assert result["metric_deltas_ascension_minus_baseline"] == {
+        "latency_seconds": 0.0,
+        "tokens": 0.0,
+        "cost": 0.0,
+    }
+
+
+def test_compare_omits_metric_delta_when_metric_is_missing():
+    result = compare(
+        [{"task_id": "a", "success": True, "latency_seconds": 2}],
+        [{"task_id": "a", "success": True}],
+    )
+    assert result["metric_deltas_ascension_minus_baseline"] == {}
