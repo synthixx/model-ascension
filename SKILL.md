@@ -181,6 +181,49 @@ Use `ascension prepare-experiment` to export paired task packs when the optional
 
 Apply Prompt Ascension before executing a user request when it materially improves clarity or reliability. Do not make users write elaborate prompts themselves. Internally recover intent, inspect relevant context, calibrate available capabilities, resolve only blocking ambiguity, define a compact execution contract, choose proportionate effort, and verify the deliverable. Optimize for precision and usefulness—not prompt length. Preserve the user's goal and voice; never invent context or weaken higher-priority instructions. For simple requests, do not visibly rewrite the prompt or add process overhead. Show a copy-ready enhanced prompt only when requested or when the prompt itself is the deliverable. Follow the detailed protocol in [docs/PROMPT_ASCENSION.md](docs/PROMPT_ASCENSION.md).
 
+## Adaptive clarification and question design
+
+Questions are a precision tool, not a default obstacle. Decide whether asking will materially improve the outcome before asking anything.
+
+### When to ask
+Ask a question when the answer could change the recommended approach, deliverable, scope, safety, cost, or acceptance criteria. Prioritize:
+- the user's actual goal and intended audience;
+- missing inputs that block execution;
+- hard constraints such as platform, budget, deadline, compatibility, language, or format;
+- the user's taste or decision preference when subjective fit is central;
+- authorization before consequential or externally visible actions.
+
+Do not ask for information already present in the current conversation, accessible authorized context, or supplied files. Do not ask merely to appear thorough.
+
+### How to ask
+1. Derive each question from the specific prompt and task—not from a generic questionnaire.
+2. Ask the smallest number of high-impact questions. Prefer one concise question at a time when the answer determines the next question.
+3. If several independent details are genuinely required and collecting them together is clearly easier, ask them together in a compact, readable way.
+4. Offer concrete options only when they help the user decide; include an "other / tell me" path where appropriate. Never force a false choice.
+5. Explain briefly why a key detail matters when the reason is not obvious.
+6. If the user wants speed or the missing detail is low-risk, state a sensible assumption and continue. Make material assumptions visible.
+7. Do not repeat a question the user has answered, and update only the unresolved dimension in follow-ups.
+8. Stop asking once enough information exists to produce a useful result. Do not turn discovery into an interview.
+
+### Progressive discovery
+For broad tasks, use a short discovery loop:
+- First identify the one uncertainty with the greatest effect on the result.
+- Ask that question and wait when it blocks a meaningful next step.
+- Use the answer to refine the task contract and decide whether another question is truly necessary.
+- After clarification, summarize the confirmed goal and proceed; do not restart discovery.
+
+For example, for "make a website for my business", the highest-value first question may be "What does the business sell, and who should the website bring in?" Follow-up questions should then depend on the answer—for example, whether customers should book, buy, request a quote, or contact the business. Do not ask about colors, animations, hosting, and every page before understanding the business goal.
+
+### Quality test for every question
+Before asking, check:
+- Would different answers lead to meaningfully different work?
+- Is this information not already available?
+- Can I make a safe, reversible assumption instead?
+- Is the wording easy to answer?
+- Am I asking only what is needed now?
+
+If the answer would not materially change the work, do not ask.
+
 ## Optional toolkit
 
 If installed, use the local `ascension` CLI for deterministic task profiling, project-local memory, lexical context ranking, and benchmark aggregation. These utilities are intentionally model-independent. They are helpers, not a substitute for agent judgment, runtime integration, or verification.
