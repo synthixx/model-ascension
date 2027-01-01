@@ -38,3 +38,8 @@ def test_prompt_check_rejects_empty_input():
 def test_prompt_check_discloses_heuristic_limitations():
     report = check_prompt("Write a report.")
     assert any("keyword-based" in item for item in report.limitations)
+
+
+def test_prompt_check_detects_plan_goal_at_start():
+    report = check_prompt("Plan a launch strategy.")
+    assert report.checks[0].present
