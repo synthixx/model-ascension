@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from model_ascension.experiment import load_suite, prepare_experiment
+from model_ascension.experiment import load_suite, prepare_experiment, verify_experiment
 
 
 def _suite(path):
@@ -87,3 +87,42 @@ def test_execution_order_is_reproducible_and_counterbalanced(tmp_path):
     baseline_first = sum(order[0] == "baseline" for order in orders)
     ascension_first = sum(order[0] == "ascension" for order in orders)
     assert abs(baseline_first - ascension_first) <= 1
+
+
+
+def test_verify_experiment_accepts_valid_bundle(tmp_path):
+    suite = _suite(tmp_path / "suite.json")
+    output = tmp_path / "bundle"
+    prepare_experiment(suite, output, trials=3, seed=55)
+    result = verify_experiment(output)
+    assert result["valid"] is True
+    assert result["tasks_per_condition"] == 9
+    assert result["paired_packs_identical"] is True
+    assert result["counterbalanced_schedule_valid"] is True
+
+
+def test_verify_experiment_rejects_modified_condition_pack(tmp_path):
+    suite = _suite(tmp_path / "suite.json")
+    output = tmp_path / "bundle"
+    prepare_experiment(suite, output)
+    path = output / "ascension.jsonl"
+    path.write_text(path.read_text(encoding="utf-8").replace("Prompt A", "Changed prompt"), encoding="utf-8")
+    with pytest.raises(ValueError, match="differ"):
+        verify_experiment(output)
+
+
+def test_verify_experiment_rejects_invalid_schedule(tmp_path):
+    suite = _suite(tmp_path / "suite.json")
+    output = tmp_path / "bundle"
+    prepare_experiment(suite, output, trials=2)
+    path = output / "manifest.json"
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    manifest["execution_order_by_trial"]["2"] = ["baseline", "baseline"]
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match="schedule"):
+        verify_experiment(output)
+
+
+def test_verify_experiment_rejects_missing_manifest(tmp_path):
+    with pytest.raises(ValueError, match="complete experiment bundle"):
+        verify_experiment(tmp_path / "missing")
