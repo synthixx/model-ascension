@@ -177,6 +177,10 @@ When the user wants to know whether an agent workflow improves outcomes, use a p
 
 Use `ascension prepare-experiment` to export paired task packs when the optional toolkit is installed, then run `ascension verify-experiment <directory>` to check that both condition packs remain byte-identical and the manifest's trial schedule is valid. The command prepares and verifies tasks only; a host runtime or human operator must execute both conditions and record outcomes. The manifest includes a seeded, counterbalanced condition order by trial.
 
+## Phase 12 — Ascend the user's prompt
+
+Apply Prompt Ascension before executing a user request when it materially improves clarity or reliability. Do not make users write elaborate prompts themselves. Internally recover intent, inspect relevant context, calibrate available capabilities, resolve only blocking ambiguity, define a compact execution contract, choose proportionate effort, and verify the deliverable. Optimize for precision and usefulness—not prompt length. Preserve the user's goal and voice; never invent context or weaken higher-priority instructions. For simple requests, do not visibly rewrite the prompt or add process overhead. Show a copy-ready enhanced prompt only when requested or when the prompt itself is the deliverable. Follow the detailed protocol in [docs/PROMPT_ASCENSION.md](docs/PROMPT_ASCENSION.md).
+
 ## Optional toolkit
 
 If installed, use the local `ascension` CLI for deterministic task profiling, project-local memory, lexical context ranking, and benchmark aggregation. These utilities are intentionally model-independent. They are helpers, not a substitute for agent judgment, runtime integration, or verification.
