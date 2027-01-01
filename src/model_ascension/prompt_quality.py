@@ -34,7 +34,7 @@ class PromptReport:
 
 
 _RULES = (
-    ("goal", 25, r"\b(build|create|write|draft|design|analy[sz]e|research|explain|compare|fix| plan|develop|summari[sz]e|generate|review|improve)\b",
+    ("goal", 25, r"\b(build|create|write|draft|design|analy[sz]e|research|explain|compare|fix|plan|develop|summari[sz]e|generate|review|improve)\b",
      "State the concrete outcome you want."),
     ("context", 15, r"\b(context|background|currently|existing|for my|about|project|business|audience|customer|user|repo|repository|here is|attached)\b",
      "Add the relevant background, audience, or current state."),
