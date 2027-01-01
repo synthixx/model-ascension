@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with Markdown-capable agent environments. Optional Python toolkit requires Python 3.10+.
 metadata:
   author: synthixx
-  version: "0.3.1"
+  version: "0.3.2"
   category: agent-capability
 ---
 
@@ -175,7 +175,7 @@ When the user wants to know whether an agent workflow improves outcomes, use a p
 - A model cannot create a valid baseline merely by claiming to ignore its own system instructions. If the host cannot run a genuinely separate baseline condition, report a simulation or qualitative review—not a controlled A/B result.
 - Never claim capability gain from a prepared task pack, a passing unit test, longer answers, or an unblinded self-review.
 
-Use `ascension prepare-experiment` to export paired task packs when the optional toolkit is installed. The command prepares tasks only; a host runtime or human operator must execute both conditions and record outcomes. It now also emits a seeded, counterbalanced condition order by trial.
+Use `ascension prepare-experiment` to export paired task packs when the optional toolkit is installed, then run `ascension verify-experiment <directory>` to check that both condition packs remain byte-identical and the manifest's trial schedule is valid. The command prepares and verifies tasks only; a host runtime or human operator must execute both conditions and record outcomes. The manifest includes a seeded, counterbalanced condition order by trial.
 
 ## Optional toolkit
 
