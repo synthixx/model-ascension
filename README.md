@@ -98,6 +98,7 @@ ascension evaluate benchmarks/sample.jsonl
 
 # Prepare matched task packs with counterbalanced condition order (3 trials)
 ascension prepare-experiment --suite benchmarks/task-suite-v1.json --output ./experiment --trials 3 --seed 2027
+ascension verify-experiment ./experiment
 
 # After executing both packs and recording results
 ascension compare ./experiment/baseline.jsonl ./experiment/ascension.jsonl
@@ -143,9 +144,9 @@ The strategy adapts to the task and the actual runtime. A simple task should sta
 - `docs/` — architecture, installation, model adaptation, and CI notes.
 - `tests/` — automated tests for the local toolkit.
 
-## Version 0.3.1
+## Version 0.3.2
 
-The paired experiment preparer now writes a reproducible, counterbalanced condition execution schedule for each trial. See [the internal evaluation review](benchmarks/internal-evaluation-review-2027-01-01.md) for the limits of same-session self-evaluation; no model-performance uplift is claimed.
+The paired experiment preparer now writes a reproducible, counterbalanced condition execution schedule for each trial. The new `ascension verify-experiment <directory>` command checks that baseline and Ascension task packs remain byte-identical and that the manifest's schedule is valid. See [the internal evaluation review](benchmarks/internal-evaluation-review-2027-01-01.md) for the limits of same-session self-evaluation; no model-performance uplift is claimed.
 
 ## Benchmarking: prove the improvement
 
