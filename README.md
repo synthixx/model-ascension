@@ -151,6 +151,10 @@ The strategy adapts to the task and the actual runtime. A simple task should sta
 - `docs/` — architecture, installation, model adaptation, and CI notes.
 - `tests/` — automated tests for the local toolkit.
 
+## Version 0.4.2
+
+Adds context-aware prompt intelligence guidance: inventory current request, relevant conversation, project files, external evidence, and material unknowns; classify facts as confirmed, assumed, unknown, or conflicting; ask only high-impact blocking questions; and update the execution contract after each answer. Also tightens prompt-lint goal detection and adds regression coverage.
+
 ## Version 0.4.1
 
 Adds an optional local `ascension prompt-check` command. It reports transparent keyword-based readiness signals for goal, context, constraints, deliverable, and verification. The score is a static lint indicator only—not semantic prompt understanding or a prediction of answer quality. The skill metadata and Python package version are aligned at 0.4.1.
