@@ -172,7 +172,12 @@ def verify_experiment(output_dir: str | Path) -> dict[str, Any]:
     if not isinstance(schedule, dict) or set(schedule) != {str(i) for i in range(1, trials + 1)}:
         raise ValueError("Manifest execution_order_by_trial must contain one entry per trial.")
     for trial, order in schedule.items():
-        if not isinstance(order, list) or len(order) != 2 or set(order) != {"baseline", "ascension"}:
+        if (
+            not isinstance(order, list)
+            or len(order) != 2
+            or any(not isinstance(condition, str) for condition in order)
+            or set(order) != {"baseline", "ascension"}
+        ):
             raise ValueError(f"Trial {trial} must schedule baseline and ascension exactly once.")
     return {
         "valid": True,
