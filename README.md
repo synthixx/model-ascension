@@ -144,6 +144,10 @@ The strategy adapts to the task and the actual runtime. A simple task should sta
 - `docs/` — architecture, installation, model adaptation, and CI notes.
 - `tests/` — automated tests for the local toolkit.
 
+## Version 0.4.0
+
+Adds **Prompt Ascension**, a portable prompt-engineering protocol that turns simple or underspecified user requests into precise, capability-aware execution contracts. It covers intent preservation, context grounding, proportional clarification, capability calibration, deliverable and acceptance criteria, domain-specific adaptation, privacy and approval boundaries, and verification. The skill normally applies this internally so users do not need to write long prompts. See [Prompt Ascension](docs/PROMPT_ASCENSION.md).
+
 ## Version 0.3.3
 
 The paired experiment preparer now writes a reproducible, counterbalanced condition execution schedule for each trial. The new `ascension verify-experiment <directory>` command checks that baseline and Ascension task packs remain byte-identical and that the manifest's schedule is valid. `ascension compare` now also reports paired improvement/regression counts and descriptive latency, token, and cost deltas when both result sets contain those metrics. See [the internal evaluation review](benchmarks/internal-evaluation-review-2027-01-01.md) for the limits of same-session self-evaluation; no model-performance uplift is claimed.
