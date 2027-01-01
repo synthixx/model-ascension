@@ -148,3 +148,42 @@ ascension prompt-check "Create a Python report for small business owners. Return
 The command returns JSON with a weighted readiness-signal score, per-dimension matches, and suggestions for missing cues. It checks five dimensions: goal (25), context (15), constraints (20), deliverable (20), and verification (20).
 
 **Interpretation limits:** this is keyword-based linting, not semantic analysis. A cue can be present while the instruction remains vague; a cue can be absent even when the conversation already supplies the information. Prompt length does not increase the score. Do not use the score as a quality prediction, benchmark, or reason to add irrelevant text. The host agent must still interpret the user's intent, inspect available context, and ask only material clarifying questions.
+
+
+
+## Context-aware prompt intelligence
+
+Before asking a question or expanding a prompt, build a compact **context inventory** from sources actually available and authorized:
+
+1. **Current request:** explicit goal, deliverable, constraints, and preferences stated now.
+2. **Conversation context:** relevant decisions and answers already supplied; preserve their scope and recency.
+3. **Project/files:** inspect authoritative current files or project state when the task depends on them. Do not infer unseen file contents.
+4. **External evidence:** retrieve only when freshness or factual grounding matters; keep source and date provenance.
+5. **Unknowns:** list only missing facts that could materially change the result.
+
+Tag material information as **confirmed**, **assumed**, **unknown**, or **conflicting**. Record its source in working notes. Prefer the latest explicit user correction over older preferences; do not silently resolve genuine conflicts.
+
+### Context sufficiency and question gate
+
+For each unknown, estimate its impact on the deliverable, safety, cost, scope, and reversibility. Then:
+- **Blocking / high impact:** ask the single highest-value question before proceeding.
+- **Important but non-blocking:** state a conservative assumption and continue if reversible; otherwise ask.
+- **Low impact:** choose a sensible default without interrupting the user.
+- **Already answered:** reuse the answer; never ask again unless the context has materially changed or become contradictory.
+
+A missing field in a template is not automatically a missing requirement. Do not ask users to fill every prompt-contract heading.
+
+### Update after each answer
+
+When the user replies:
+1. Attach the answer to the exact unresolved question.
+2. Mark the relevant unknown as confirmed and preserve the user's wording where precision matters.
+3. Re-evaluate only the remaining high-impact unknowns.
+4. Update the execution contract and acceptance criteria; do not restart discovery.
+5. Stop asking when the remaining uncertainty can be handled safely with stated assumptions.
+
+### Context-aware prompt assembly
+
+Construct the internal instruction from the smallest sufficient set of relevant facts. Include source provenance for facts that may be disputed or stale. Exclude unrelated memory, duplicated context, secrets, and private data not needed for the task. Do not send private context to external models without authorization.
+
+The host model performs semantic interpretation. The optional local `prompt-check` command only detects lexical cues; it cannot inspect conversation history, infer user intent, or decide which question is important.
