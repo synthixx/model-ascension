@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with Markdown-capable agent environments. Optional Python toolkit requires Python 3.10+.
 metadata:
   author: synthixx
-  version: "0.3.3"
+  version: "0.4.1"
   category: agent-capability
 ---
 
@@ -238,3 +238,8 @@ For any escalation—more context, retries, parallel agents, additional models, 
 - whether a cheaper deterministic check would work.
 
 Use a model-first or tool-first approach according to the task. There is no universal preference for small or large models. The objective is the best verified outcome within the user's constraints—not the largest model, longest reasoning, or most elaborate workflow.
+
+
+## Optional prompt readiness lint
+
+The local toolkit provides `ascension prompt-check "…"`, a transparent keyword-based lint that reports whether common instruction signals are present: goal, context, constraints, deliverable, and verification. Its weighted score measures only detected signals. It is not a semantic judge, does not infer whether context is sufficient, and does not predict answer quality. Use the portable Prompt Ascension protocol and actual task context for semantic decisions; never force users to add irrelevant sections merely to raise the score.
