@@ -24,6 +24,7 @@ jobs:
         run: |
           tmp_dir="$(mktemp -d)"
           ascension prepare-experiment --suite benchmarks/task-suite-v1.json --output "$tmp_dir/experiment" --trials 2 --seed 2027
+          ascension verify-experiment "$tmp_dir/experiment"
           python - "$tmp_dir/experiment" <<'PY'
           import json
           import pathlib
