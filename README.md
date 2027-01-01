@@ -73,6 +73,12 @@ cd model-ascension
 python -m pip install -e .
 ```
 
+Run a prompt-readiness lint (keyword-based; not a semantic quality score):
+
+```bash
+ascension prompt-check "Create a Python report for small business owners. Return a table and verify calculations."
+```
+
 Generate a task profile and structured plan:
 
 ```bash
@@ -144,6 +150,10 @@ The strategy adapts to the task and the actual runtime. A simple task should sta
 - `benchmarks/` — benchmark format, sample tasks, paired experiment workflow, and evaluation guidance.
 - `docs/` — architecture, installation, model adaptation, and CI notes.
 - `tests/` — automated tests for the local toolkit.
+
+## Version 0.4.1
+
+Adds an optional local `ascension prompt-check` command. It reports transparent keyword-based readiness signals for goal, context, constraints, deliverable, and verification. The score is a static lint indicator only—not semantic prompt understanding or a prediction of answer quality. The skill metadata and Python package version are aligned at 0.4.1.
 
 ## Version 0.4.0
 
