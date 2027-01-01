@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with Markdown-capable agent environments. Optional Python toolkit requires Python 3.10+.
 metadata:
   author: synthixx
-  version: "0.4.1"
+  version: "0.4.2"
   category: agent-capability
 ---
 
