@@ -151,6 +151,10 @@ The strategy adapts to the task and the actual runtime. A simple task should sta
 - `docs/` — architecture, installation, model adaptation, and CI notes.
 - `tests/` — automated tests for the local toolkit.
 
+## Version 0.4.3
+
+Adds a deterministic clarification gate that filters already-answered and low-impact questions and selects at most one eligible candidate. The host model still supplies and semantically assesses candidate questions; the helper does not pretend to understand user intent.
+
 ## Version 0.4.2
 
 Adds context-aware prompt intelligence guidance: inventory current request, relevant conversation, project files, external evidence, and material unknowns; classify facts as confirmed, assumed, unknown, or conflicting; ask only high-impact blocking questions; and update the execution contract after each answer. Also tightens prompt-lint goal detection and adds regression coverage.
