@@ -34,13 +34,15 @@ Because the same assistant cannot independently remove its own host instructions
 4. `benchmarks/BENCHMARKING.md` and `docs/ARCHITECTURE.md`: documented the new procedure and limitations.
 5. `verify_experiment()` and `ascension verify-experiment`: verify that baseline and Ascension task packs remain byte-identical, row counts and task IDs are valid, and the per-trial condition schedule is well-formed.
 6. Added tests for valid bundles, modified packs, malformed schedules, and missing files; CI now runs the verifier as a smoke test.
+7. `evaluate.py`: comparison output now includes matched-task counts for improvements, regressions, unchanged successes, and unchanged failures, plus descriptive mean latency, token, and cost deltas when both sides provide the metric.
 
 ## Verification status
 
 - Source edits were committed to the repository.
 - GitHub Actions run #55 passed all three Python matrix jobs (3.10, 3.11, 3.12) for the initial counterbalancing implementation. [Run #55](https://github.com/synthixx/model-ascension/actions/runs/53045018008).
 - A later 0.3.1 validation run (#63) caught a missing `execution_order_by_trial` field in the manifest; that was a real regression and was fixed in commit `3553a88f87577c0f9b8f54925a3a33dd1b2d9752`. The exact updated experiment module and test file then passed **9/9 focused local tests**. The corrected head did not receive a confirmed full GitHub Actions matrix run in this session, so full-matrix verification remains pending.
-- Version `0.3.2` contains the experiment bundle verifier and its new tests. GitHub Actions run #82 passed on Python 3.10, 3.11, and 3.12; each matrix job reports **38 tests passed**, plus successful paired-experiment preparation, `verify-experiment` integrity check, and planner CLI smoke test. [Run #82](https://github.com/synthixx/model-ascension/actions/runs/53171648087).
+- Version `0.3.2` experiment-integrity work passed GitHub Actions run #82 on Python 3.10, 3.11, and 3.12; each job reported 38 passing tests and successful experiment preparation, verification, and planner smoke tests. [Run #82](https://github.com/synthixx/model-ascension/actions/runs/53171648087).
+- Version `0.3.3` paired-outcome/resource-delta work passed GitHub Actions run #89 on Python 3.10, 3.11, and 3.12; each job reported **40 tests passed**, plus successful experiment preparation, integrity verification, and planner CLI smoke tests. [Run #89](https://github.com/synthixx/model-ascension/actions/runs/53171835673).
 - No performance uplift is claimed.
 - No baseline/Ascension score is published because a valid independent paired run was not available.
 
