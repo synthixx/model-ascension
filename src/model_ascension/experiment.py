@@ -125,3 +125,59 @@ def prepare_experiment(
         "suite_sha256": suite_hash,
         "files": [path.name for path in files],
     }
+
+
+
+def verify_experiment(output_dir: str | Path) -> dict[str, Any]:
+    """Verify that prepared baseline and Ascension packs are byte-identical and match the manifest."""
+    directory = Path(output_dir)
+    baseline_path = directory / "baseline.jsonl"
+    ascension_path = directory / "ascension.jsonl"
+    manifest_path = directory / "manifest.json"
+    try:
+        baseline_bytes = baseline_path.read_bytes()
+        ascension_bytes = ascension_path.read_bytes()
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Could not read a complete experiment bundle: {exc}") from exc
+
+    if baseline_bytes != ascension_bytes:
+        raise ValueError("Baseline and Ascension task packs differ; paired prompts or criteria were modified.")
+    try:
+        baseline_rows = [
+            json.loads(line) for line in baseline_bytes.decode("utf-8").splitlines() if line.strip()
+        ]
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Task pack contains invalid UTF-8 or JSON: {exc}") from exc
+    if not isinstance(manifest, dict):
+        raise ValueError("Experiment manifest must be a JSON object.")
+    trials = manifest.get("trials")
+    per_trial = manifest.get("task_count_per_trial")
+    if (
+        isinstance(trials, bool) or not isinstance(trials, int) or trials < 1
+        or isinstance(per_trial, bool) or not isinstance(per_trial, int) or per_trial < 1
+    ):
+        raise ValueError("Manifest must contain positive integer trials and task_count_per_trial.")
+    expected_count = trials * per_trial
+    if len(baseline_rows) != expected_count:
+        raise ValueError(f"Expected {expected_count} task rows per condition; found {len(baseline_rows)}.")
+    if any(not isinstance(row, dict) for row in baseline_rows):
+        raise ValueError("Every task-pack line must be a JSON object.")
+    task_ids = [row.get("task_id") for row in baseline_rows]
+    if any(not isinstance(task_id, str) or not task_id for task_id in task_ids):
+        raise ValueError("Every task row must have a non-empty task_id.")
+    if len(set(task_ids)) != len(task_ids):
+        raise ValueError("Task-pack task_id values must be unique.")
+    schedule = manifest.get("execution_order_by_trial")
+    if not isinstance(schedule, dict) or set(schedule) != {str(i) for i in range(1, trials + 1)}:
+        raise ValueError("Manifest execution_order_by_trial must contain one entry per trial.")
+    for trial, order in schedule.items():
+        if not isinstance(order, list) or len(order) != 2 or set(order) != {"baseline", "ascension"}:
+            raise ValueError(f"Trial {trial} must schedule baseline and ascension exactly once.")
+    return {
+        "valid": True,
+        "tasks_per_condition": expected_count,
+        "trials": trials,
+        "paired_packs_identical": True,
+        "counterbalanced_schedule_valid": True,
+    }
