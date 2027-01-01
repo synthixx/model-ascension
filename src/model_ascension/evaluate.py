@@ -98,10 +98,33 @@ def compare(baseline: list[dict], ascension: list[dict]) -> dict:
                 raise ValueError("Unlabeled datasets must have equal row counts and identical task order.")
             paired = None
         delta = round(right["success_rate"] - left["success_rate"], 4)
+    paired_summary = None
+    if paired is not None:
+        paired_summary = {
+            "matched_tasks": len(paired),
+            "improved": sum(1 for row in paired if row["improved"]),
+            "regressed": sum(1 for row in paired if row["regressed"]),
+            "unchanged_success": sum(
+                1 for row in paired if row["baseline_success"] and row["ascension_success"]
+            ),
+            "unchanged_failure": sum(
+                1 for row in paired if not row["baseline_success"] and not row["ascension_success"]
+            ),
+        }
+    metric_deltas = {}
+    for metric, summary_key in (
+        ("latency_seconds", "mean_latency_seconds"),
+        ("tokens", "mean_tokens"),
+        ("cost", "mean_cost"),
+    ):
+        if summary_key in left and summary_key in right:
+            metric_deltas[metric] = round(right[summary_key] - left[summary_key], 4)
     return {
         "baseline": left,
         "ascension": right,
         "success_rate_delta": delta,
         "paired_task_outcomes": paired,
+        "paired_outcome_summary": paired_summary,
+        "metric_deltas_ascension_minus_baseline": metric_deltas,
         "warning": "This is a descriptive comparison, not a statistical significance test.",
     }
