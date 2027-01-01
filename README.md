@@ -29,6 +29,7 @@ A model is never assumed to have a capability just because another model has it.
 - **Capability-aware adaptation:** identify what the current model can reliably do, what needs tools, and where escalation is justified.
 - **Task architecture:** turn vague requests into explicit goals, constraints, subtasks, and acceptance tests.
 - **Adaptive reasoning:** select a proportional workflow instead of blindly maximizing chain length or agent count.
+- **Prompt-specific clarification:** ask only high-impact questions derived from the user's actual request, using progressive discovery without unnecessary questionnaires.
 - **Context engineering:** retrieve, rank, compress, and refresh relevant context.
 - **Persistent working memory:** preserve durable decisions and lessons while avoiding stale or unsafe memory.
 - **Tool orchestration:** select tools by capability, permission, reliability, and observable output.
