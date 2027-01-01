@@ -135,3 +135,16 @@ Before sending the final instruction or result, check:
 - Have privacy, safety, and approval boundaries been preserved?
 
 If the user only wants a quick answer, apply this silently and answer directly. Do not expose a rewritten prompt unless requested.
+
+
+## Local prompt readiness lint
+
+The optional Python toolkit includes a deliberately limited static check:
+
+```bash
+ascension prompt-check "Create a Python report for small business owners. Return a table and verify calculations."
+```
+
+The command returns JSON with a weighted readiness-signal score, per-dimension matches, and suggestions for missing cues. It checks five dimensions: goal (25), context (15), constraints (20), deliverable (20), and verification (20).
+
+**Interpretation limits:** this is keyword-based linting, not semantic analysis. A cue can be present while the instruction remains vague; a cue can be absent even when the conversation already supplies the information. Prompt length does not increase the score. Do not use the score as a quality prediction, benchmark, or reason to add irrelevant text. The host agent must still interpret the user's intent, inspect available context, and ask only material clarifying questions.
