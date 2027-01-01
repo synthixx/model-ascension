@@ -126,3 +126,16 @@ def test_verify_experiment_rejects_invalid_schedule(tmp_path):
 def test_verify_experiment_rejects_missing_manifest(tmp_path):
     with pytest.raises(ValueError, match="complete experiment bundle"):
         verify_experiment(tmp_path / "missing")
+
+
+
+def test_verify_experiment_rejects_non_string_schedule_entries(tmp_path):
+    suite = _suite(tmp_path / "suite.json")
+    output = tmp_path / "bundle"
+    prepare_experiment(suite, output)
+    path = output / "manifest.json"
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    manifest["execution_order_by_trial"]["1"] = ["baseline", {}]
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match="must schedule"):
+        verify_experiment(output)
