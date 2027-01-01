@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .capabilities import RuntimeCapabilities, inspect_capabilities
 from .evaluate import compare, load_results, summarize
-from .experiment import prepare_experiment
+from .experiment import prepare_experiment, verify_experiment
 from .memory import add_memory, search_memory
 from .planner import build_plan, profile_task
 from .retrieval import rank_context
@@ -50,6 +50,9 @@ def main() -> None:
     experiment.add_argument("--seed", type=int, default=2027)
     experiment.add_argument("--force", action="store_true")
 
+    verify = sub.add_parser("verify-experiment", help="Verify paired task packs and manifest integrity.")
+    verify.add_argument("directory", type=Path)
+
     evaluate = sub.add_parser("evaluate", help="Summarize benchmark outcomes from JSONL.")
     evaluate.add_argument("results", type=Path)
 
@@ -78,6 +81,11 @@ def main() -> None:
     elif args.command == "prepare-experiment":
         try:
             _json(prepare_experiment(args.suite, args.output, trials=args.trials, seed=args.seed, force=args.force))
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+    elif args.command == "verify-experiment":
+        try:
+            _json(verify_experiment(args.directory))
         except (OSError, ValueError) as exc:
             parser.error(str(exc))
     elif args.command == "evaluate":
